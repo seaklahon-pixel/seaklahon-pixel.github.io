@@ -136,6 +136,11 @@
     .nav-toggle{ display:inline-block; }
   }
 
+  nav{ margin-left:auto; }
+  .lang-btn{ margin-left:1.4rem; background:none; border:1px solid var(--line); border-radius:100px; padding:.42rem .85rem; font:inherit; font-size:.76rem; line-height:1; font-weight:600; letter-spacing:.1em; color:var(--ink); cursor:pointer; transition:border-color .2s, color .2s; }
+  .lang-btn:hover{ border-color:var(--accent); color:var(--accent); }
+  @media (max-width:820px){ nav{ margin-left:0; } .lang-btn{ order:1; margin-left:auto; margin-right:.6rem; } .nav-toggle{ order:2; } }
+
   /* ---------- Hero ---------- */
   .hero{
     background:var(--hero-bg); color:var(--hero-ink);
@@ -414,6 +419,13 @@
   .lb-cap .t{ font-family:'Fraunces', serif; font-size:1.1rem; }
   .lb-cap .s{ color:var(--gold); font-size:.85rem; margin-left:.7rem; }
   .lb-cap .c{ color:#A8A494; font-size:.82rem; font-variant-numeric:tabular-nums; }
+  .lb-media iframe{ width:min(86vw, 1100px, calc((100vh - 11rem) * 16 / 9)); aspect-ratio:16/9; height:auto; border:0; border-radius:4px; background:#000; box-shadow:0 30px 80px rgba(0,0,0,.55); animation:pop .45s cubic-bezier(.2,.7,.2,1) both; }
+  .lb-right{ display:flex; gap:1.2rem; align-items:baseline; }
+  .lb-yt{ color:var(--gold); font-size:.85rem; text-decoration:underline; text-underline-offset:3px; }
+  .lb-yt:hover{ color:#F1EEE2; }
+  .m-item.yt{ aspect-ratio:16/9; background:linear-gradient(135deg,#1d3a2c,#0c1812); }
+  .m-item.yt img{ width:100%; height:100%; object-fit:cover; }
+  .m-item.noimg .m-cap{ opacity:1; transform:none; }
   .lb-btn{ position:absolute; border:1px solid rgba(241,238,226,0.25); background:rgba(241,238,226,0.08); color:#F1EEE2; width:48px; height:48px; border-radius:50%; cursor:pointer; display:grid; place-items:center; transition:background .2s, border-color .2s; }
   .lb-btn:hover{ background:rgba(210,160,90,0.9); color:#1B120A; border-color:transparent; }
   .lb-btn svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
@@ -423,6 +435,8 @@
   @media (max-width:760px){
     .lb{ padding:3.6rem .6rem 5.6rem; }
     .lb-media img, .lb-media video{ max-width:96vw; max-height:calc(100vh - 14rem); }
+    .lb-media iframe{ width:96vw; }
+    .lb-right{ flex-direction:column; gap:.3rem; align-items:center; }
     .lb-prev, .lb-next{ top:auto; bottom:1.1rem; margin-top:0; }
     .lb-prev{ left:calc(50% - 60px); } .lb-next{ right:calc(50% - 60px); }
     .lb-cap{ flex-direction:column; gap:.3rem; text-align:center; align-items:center; }
@@ -481,19 +495,20 @@
 
 <header>
   <div class="navbar">
-    <a href="#accueil" class="brand">Pacôme <span>Sea</span></a>
-    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
-    <nav aria-label="Navigation principale">
+    <a data-t="t000" href="#accueil" class="brand">Pacôme <span>Sea</span></a>
+    <button data-t="t001" data-t-aria-label="a000" class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav data-t-aria-label="a001" aria-label="Navigation principale">
     <ul id="navMenu">
-      <li><a href="#apropos">À propos</a></li>
-      <li><a href="#experiences">Expériences</a></li>
-      <li><a href="#projets">Projets</a></li>
-      <li><a href="#competences">Compétences</a></li>
-      <li><a href="#portfolio">Portfolio</a></li>
-      <li><a href="#certifications">Formations</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a data-t="t002" href="#apropos">À propos</a></li>
+      <li><a data-t="t003" href="#experiences">Expériences</a></li>
+      <li><a data-t="t004" href="#projets">Projets</a></li>
+      <li><a data-t="t005" href="#competences">Compétences</a></li>
+      <li><a data-t="t006" href="#portfolio">Portfolio</a></li>
+      <li><a data-t="t007" href="#certifications">Formations</a></li>
+      <li><a data-t="t008" href="#contact">Contact</a></li>
     </ul>
     </nav>
+    <button class="lang-btn" id="langBtn" type="button" lang="en" aria-label="Switch to English">EN</button>
   </div>
   <div class="progress" id="progress"></div>
 </header>
@@ -502,51 +517,51 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="hero-kicker">Chargé de communication · Digital &amp; Multimédia</div>
-        <h1>Pacôme <em>Sea</em></h1>
-        <p class="role">Je conçois des stratégies de communication et je produis moi-même les contenus : visuels, vidéos, newsletters, campagnes digitales.</p>
-        <ul class="domains"><li>Stratégie de communication</li><li>Réseaux sociaux</li><li>Photo &amp; vidéo</li><li>Design graphique</li><li>Visibilité des bailleurs</li></ul>
+        <div data-t="t009" class="hero-kicker">Chargé de communication · Digital &amp; Multimédia</div>
+        <h1 data-t="t010">Pacôme <em>Sea</em></h1>
+        <p data-t="t011" class="role">Je conçois des stratégies de communication et je produis moi-même les contenus : visuels, vidéos, newsletters, campagnes digitales.</p>
+        <ul class="domains"><li data-t="t012">Stratégie de communication</li><li data-t="t013">Réseaux sociaux</li><li data-t="t014">Photo &amp; vidéo</li><li data-t="t015">Design graphique</li><li data-t="t016">Visibilité des bailleurs</li></ul>
         <div class="hero-actions">
-          <a href="#portfolio" class="btn btn-primary">Voir le portfolio</a>
-          <a href="assets/CV-Sea-Pacome-Klahon-2026.pdf" class="btn btn-ghost" download>Télécharger mon CV</a>
-          <a href="#contact" class="btn btn-ghost">Me contacter</a>
+          <a data-t="t017" href="#portfolio" class="btn btn-primary">Voir le portfolio</a>
+          <a data-t="t018" href="assets/CV-Sea-Pacome-Klahon-2026.pdf" class="btn btn-ghost" download>Télécharger mon CV</a>
+          <a data-t="t019" href="#contact" class="btn btn-ghost">Me contacter</a>
         </div>
       </div>
       <div class="hero-portrait">
         <div class="hp-ring"></div>
-        <div class="hp-frame"><img src="assets/headshot.jpg" alt="Portrait de Pacôme Sea" width="900" height="900"></div>
-        <div class="hp-badge"><b>Sea Pacôme Klahon</b>Abidjan · ouvert à la mobilité et au télétravail</div>
+        <div class="hp-frame"><img data-t-alt="a002" src="assets/headshot.jpg" alt="Portrait de Pacôme Sea" width="900" height="900"></div>
+        <div data-t="t020" class="hp-badge"><b>Sea Pacôme Klahon</b>Abidjan · ouvert à la mobilité et au télétravail</div>
       </div>
     </div>
     <div class="hero-stats">
-      <div><div class="num"><span data-to="9">9</span></div><div class="lbl">ans d'expérience en communication (ONG, recherche, fintech)</div></div>
-      <div><div class="num"><span data-to="4.5" data-dec="1" data-prefix="×">×4,5</span></div><div class="lbl">abonnés LinkedIn de WAVE Research : de 399 à près de 1 800</div></div>
-      <div><div class="num"><span data-to="100000">100 000</span></div><div class="lbl">personnes atteintes par une campagne sponsorisée Meta</div></div>
-      <div><div class="num"><span data-to="2000">2 000</span></div><div class="lbl">destinataires de la newsletter bilingue FR/EN</div></div>
+      <div><div class="num"><span data-to="9">9</span></div><div data-t="t021" class="lbl">ans d'expérience en communication (ONG, recherche, fintech)</div></div>
+      <div><div class="num"><span data-to="4.5" data-dec="1" data-prefix="×">×4,5</span></div><div data-t="t022" class="lbl">abonnés LinkedIn de WAVE Research : de 399 à près de 1 800</div></div>
+      <div><div class="num"><span data-to="100000">100 000</span></div><div data-t="t023" class="lbl">personnes atteintes par une campagne sponsorisée Meta</div></div>
+      <div><div class="num"><span data-to="2000">2 000</span></div><div data-t="t024" class="lbl">destinataires de la newsletter bilingue FR/EN</div></div>
     </div>
     <div class="hero-trust">
-      <b>Ils m'ont fait confiance</b>
-      <span>WAVE Research</span><span class="sep">·</span><span>Banque africaine de développement (ACCF)</span><span class="sep">·</span><span>GIZ</span><span class="sep">·</span><span>FIRCA</span><span class="sep">·</span><span>UNICEF</span><span class="sep">·</span><span>Julaya</span><span class="sep">·</span><span>BIA Côte d'Ivoire</span><span class="sep">·</span><span>Jeunesse Féminine Active</span>
+      <b data-t="t025">Ils m'ont fait confiance</b>
+      <span data-t="t026">WAVE Research</span><span data-t="t027" class="sep">·</span><span data-t="t028">Banque africaine de développement (ACCF)</span><span data-t="t029" class="sep">·</span><span data-t="t030">GIZ</span><span data-t="t031" class="sep">·</span><span data-t="t032">FIRCA</span><span data-t="t033" class="sep">·</span><span data-t="t034">UNICEF</span><span data-t="t035" class="sep">·</span><span data-t="t036">Julaya</span><span data-t="t037" class="sep">·</span><span data-t="t038">BIA Côte d'Ivoire</span><span data-t="t039" class="sep">·</span><span data-t="t040">Jeunesse Féminine Active</span>
     </div>
   </div>
 </section>
 
 <section id="apropos">
   <div class="wrap about-grid">
-    <div class="monogram reveal"><img src="assets/about-portrait.jpg" alt="Pacôme Sea dans un bureau" loading="lazy"><span>Chargé de communication · Abidjan</span></div>
+    <div class="monogram reveal"><img data-t-alt="a003" src="assets/about-portrait.jpg" alt="Pacôme Sea dans un bureau" loading="lazy"><span data-t="t041">Chargé de communication · Abidjan</span></div>
     <div class="about-body">
-      <div class="eyebrow reveal">À propos</div>
-      <h2 class="reveal" style="font-size:2rem; margin-bottom:1.3rem;">Un parcours construit entre terrain, recherche et récit.</h2>
-      <p class="reveal">Chargé de communication avec <strong>9 ans d'expérience</strong> auprès d'une fintech, d'ONG et d'une institution de recherche régionale, je conçois des stratégies de communication et je <strong>produis moi-même les contenus</strong> : visuels, vidéos, newsletters, campagnes digitales.</p>
-      <p class="reveal">À <strong>WAVE Research</strong>, financé par la Gates Foundation, le FCDO et l'Union européenne, j'ai multiplié par 4,5 l'audience LinkedIn, touché 100 000 personnes avec une campagne sponsorisée et diffusé une newsletter bilingue à 2 000 destinataires. Chez <strong>Julaya</strong>, j'ai été pendant cinq ans infographiste, photographe et vidéaste, et j'ai contribué au rebranding de l'entreprise dans trois pays.</p>
-      <p class="reveal">Je travaille à la croisée de la communication institutionnelle, du branding et de la création multimédia — pour des structures comme WAVE, la BAD, la GIZ, le FIRCA ou BIA Côte d'Ivoire — avec une attention constante à la visibilité des bailleurs.</p>
+      <div data-t="t042" class="eyebrow reveal">À propos</div>
+      <h2 data-t="t043" class="reveal" style="font-size:2rem; margin-bottom:1.3rem;">Un parcours construit entre terrain, recherche et récit.</h2>
+      <p data-t="t044" class="reveal">Chargé de communication avec <strong>9 ans d'expérience</strong> auprès d'une fintech, d'ONG et d'une institution de recherche régionale, je conçois des stratégies de communication et je <strong>produis moi-même les contenus</strong> : visuels, vidéos, newsletters, campagnes digitales.</p>
+      <p data-t="t045" class="reveal">À <strong>WAVE Research</strong>, financé par la Gates Foundation, le FCDO et l'Union européenne, j'ai multiplié par 4,5 l'audience LinkedIn, touché 100 000 personnes avec une campagne sponsorisée et diffusé une newsletter bilingue à 2 000 destinataires. Chez <strong>Julaya</strong>, j'ai été pendant cinq ans infographiste, photographe et vidéaste, et j'ai contribué au rebranding de l'entreprise dans trois pays.</p>
+      <p data-t="t046" class="reveal">Je travaille à la croisée de la communication institutionnelle, du branding et de la création multimédia — pour des structures comme WAVE, la BAD, la GIZ, le FIRCA ou BIA Côte d'Ivoire — avec une attention constante à la visibilité des bailleurs.</p>
       <div class="about-tags reveal">
-        <span class="tag">Stratégie 360°</span>
-        <span class="tag">Réseaux sociaux</span>
-        <span class="tag">Photo &amp; vidéo</span>
-        <span class="tag">Design graphique</span>
-        <span class="tag">Visibilité des bailleurs</span>
-        <span class="tag">Campagnes de plaidoyer</span>
+        <span data-t="t047" class="tag">Stratégie 360°</span>
+        <span data-t="t048" class="tag">Réseaux sociaux</span>
+        <span data-t="t049" class="tag">Photo &amp; vidéo</span>
+        <span data-t="t050" class="tag">Design graphique</span>
+        <span data-t="t051" class="tag">Visibilité des bailleurs</span>
+        <span data-t="t052" class="tag">Campagnes de plaidoyer</span>
       </div>
     </div>
   </div>
@@ -555,113 +570,113 @@
 <section id="experiences" style="background:var(--paper); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow">Parcours</div>
-      <h2>Expériences professionnelles</h2>
-      <p>Une trajectoire construite entre institution de recherche régionale, ONG et fintech, avec un fil conducteur : produire soi-même des contenus qui servent la mission.</p>
+      <div data-t="t053" class="eyebrow">Parcours</div>
+      <h2 data-t="t054">Expériences professionnelles</h2>
+      <p data-t="t055">Une trajectoire construite entre institution de recherche régionale, ONG et fintech, avec un fil conducteur : produire soi-même des contenus qui servent la mission.</p>
     </div>
     <div class="timeline">
 
       <div class="t-item reveal">
-        <div class="t-period">Janv. 2025 – aujourd'hui</div>
-        <div class="t-role">Chargé de communication régional</div>
-        <div class="t-org">WAVE Research (ex-WAVE Regional Center of Excellence) · Communication Officer · Abidjan</div>
-        <div class="t-note">Centre de recherche régional sur la santé des plantes · 14 pays · financé par la Gates Foundation, le FCDO et l'Union européenne</div>
+        <div data-t="t056" class="t-period">Janv. 2025 – aujourd'hui</div>
+        <div data-t="t057" class="t-role">Chargé de communication régional</div>
+        <div data-t="t058" class="t-org">WAVE Research (ex-WAVE Regional Center of Excellence) · Communication Officer · Abidjan</div>
+        <div data-t="t059" class="t-note">Centre de recherche régional sur la santé des plantes · 14 pays · financé par la Gates Foundation, le FCDO et l'Union européenne</div>
         <div class="t-desc">
           <ul>
-            <li>Vulgarise la recherche avec les équipes scientifiques : 20 portraits de chercheurs (#StoryTime), récits de terrain et vidéos</li>
-            <li>Rédige en français et en anglais la newsletter bilingue (10 pages), diffusée à 2 000 destinataires, et en assure la mise en page</li>
-            <li>Conçoit les visuels des réseaux sociaux et des publications, dans le respect de l'identité visuelle et des règles des bailleurs</li>
-            <li>Couvre les missions et événements régionaux en Ouganda, au Bénin et au Nigeria</li>
-            <li>Anime le site web et les réseaux sociaux ; pilote les campagnes sponsorisées sur Meta (contenus, budget, suivi)</li>
-            <li>Suit les performances (Google Analytics, statistiques des réseaux) pour ajuster les contenus</li>
+            <li data-t="t060">Vulgarise la recherche avec les équipes scientifiques : 20 portraits de chercheurs (#StoryTime), récits de terrain et vidéos</li>
+            <li data-t="t061">Rédige en français et en anglais la newsletter bilingue, diffusée à 2 000 destinataires, et en assure la mise en page</li>
+            <li data-t="t062">Conçoit les visuels des réseaux sociaux et des publications, dans le respect de l'identité visuelle et des règles des bailleurs</li>
+            <li data-t="t063">Couvre les missions et événements régionaux en Ouganda, au Bénin et au Nigeria</li>
+            <li data-t="t064">Anime le site web et les réseaux sociaux ; pilote les campagnes sponsorisées sur Meta (contenus, budget, suivi)</li>
+            <li data-t="t065">Suit les performances (Google Analytics, statistiques des réseaux) pour ajuster les contenus</li>
           </ul>
         </div>
-        <div class="t-impact"><b>★ Impact</b>Audience LinkedIn multipliée par 4,5 (de 399 à près de 1 800 abonnés en moins de deux ans) ; 100 000 personnes atteintes par la campagne de lancement d'un programme sur Meta.</div>
+        <div data-t="t066" class="t-impact"><b>★ Impact</b>Audience LinkedIn multipliée par 4,5 (de 399 à près de 1 800 abonnés en moins de deux ans) ; 100 000 personnes atteintes par la campagne de lancement d'un programme sur Meta.</div>
       </div>
 
       <div class="t-item reveal">
-        <div class="t-period">2023 – aujourd'hui</div>
-        <div class="t-role">Consultant en communication</div>
-        <div class="t-org">Jeunesse Féminine Active — ONG santé, éducation, autonomisation des femmes · Abidjan</div>
+        <div data-t="t067" class="t-period">2023 – aujourd'hui</div>
+        <div data-t="t068" class="t-role">Consultant en communication</div>
+        <div data-t="t069" class="t-org">Jeunesse Féminine Active — ONG santé, éducation, autonomisation des femmes · Abidjan</div>
         <div class="t-desc">
           <ul>
-            <li>Piloté la stratégie digitale de la campagne de plaidoyer « Parce que tu comptes » (droits sexuels et reproductifs, projet PAMOJA 2, 2023-2024) : visuels, vidéos, infographies</li>
-            <li>Structure depuis 2024 la fonction communication : stratégie, messages clés, publics cibles, calendrier mensuel</li>
-            <li>Produit brochures et rapports d'activité pour les partenaires ; forme les équipes</li>
+            <li data-t="t070">Piloté la stratégie digitale de la campagne de plaidoyer « Parce que tu comptes » (droits sexuels et reproductifs, projet PAMOJA 2, 2023-2024) : visuels, vidéos, infographies</li>
+            <li data-t="t071">Structure depuis 2024 la fonction communication : stratégie, messages clés, publics cibles, calendrier mensuel</li>
+            <li data-t="t072">Produit brochures et rapports d'activité pour les partenaires ; forme les équipes</li>
           </ul>
         </div>
-        <div class="t-impact"><b>★ Impact</b>Campagne #ParceQueTuComptes à fort engagement, avec mobilisation communautaire et reprise par les médias ; fonction communication de l'ONG structurée de A à Z.</div>
+        <div data-t="t073" class="t-impact"><b>★ Impact</b>Campagne #ParceQueTuComptes à fort engagement, avec mobilisation communautaire et reprise par les médias ; fonction communication de l'ONG structurée de A à Z.</div>
       </div>
 
       <div class="t-item reveal">
-        <div class="t-period">Déc. 2022 – nov. 2024</div>
-        <div class="t-role">Responsable communication &amp; médias</div>
-        <div class="t-org">UNBCI — Union Nationale des Blogueurs de Côte d'Ivoire · Abidjan</div>
+        <div data-t="t074" class="t-period">Déc. 2022 – nov. 2024</div>
+        <div data-t="t075" class="t-role">Responsable communication &amp; médias</div>
+        <div data-t="t076" class="t-org">UNBCI — Union Nationale des Blogueurs de Côte d'Ivoire · Abidjan</div>
         <div class="t-desc">
           <ul>
-            <li>Géré les relations presse et le réseau de partenaires médias ; traité les demandes des journalistes</li>
-            <li>Organisé et couvert conférences et panels, dont « Numérique inclusif et solidaire » avec Simplon</li>
-            <li>Suivi les newsletters (taux d'ouverture et de clic) et les tableaux de bord</li>
+            <li data-t="t077">Géré les relations presse et le réseau de partenaires médias ; traité les demandes des journalistes</li>
+            <li data-t="t078">Organisé et couvert conférences et panels, dont « Numérique inclusif et solidaire » avec Simplon</li>
+            <li data-t="t079">Suivi les newsletters (taux d'ouverture et de clic) et les tableaux de bord</li>
           </ul>
         </div>
-        <div class="t-impact"><b>★ Impact</b>Positionnement médiatique durable de l'Union, avec des newsletters pilotées par les données.</div>
+        <div data-t="t080" class="t-impact"><b>★ Impact</b>Positionnement médiatique durable de l'Union, avec des newsletters pilotées par les données.</div>
       </div>
 
       <div class="t-item reveal">
-        <div class="t-period">Nov. 2019 – déc. 2024</div>
-        <div class="t-role">Infographiste, photographe &amp; vidéaste</div>
-        <div class="t-org">Julaya — fintech · Abidjan</div>
-        <div class="t-note">Freelance de 2019 à février 2023, puis CDI de mars 2023 à décembre 2024</div>
+        <div data-t="t081" class="t-period">Nov. 2019 – déc. 2024</div>
+        <div data-t="t082" class="t-role">Infographiste, photographe &amp; vidéaste</div>
+        <div data-t="t083" class="t-org">Julaya — fintech · Abidjan</div>
+        <div data-t="t084" class="t-note">Freelance de 2019 à février 2023, puis CDI de mars 2023 à décembre 2024</div>
         <div class="t-desc">
           <ul>
-            <li>Conçu infographies, identités visuelles de campagne, supports B2B et visuels pour les réseaux sociaux</li>
-            <li>Produit photos, vidéos et motion design pour les campagnes</li>
-            <li>Participé au rebranding de l'entreprise lors de son expansion dans trois pays d'Afrique de l'Ouest</li>
+            <li data-t="t085">Conçu infographies, identités visuelles de campagne, supports B2B et visuels pour les réseaux sociaux</li>
+            <li data-t="t086">Produit photos, vidéos et motion design pour les campagnes</li>
+            <li data-t="t087">Participé au rebranding de l'entreprise lors de son expansion dans trois pays d'Afrique de l'Ouest</li>
           </ul>
         </div>
-        <div class="t-impact"><b>★ Impact</b>Collaboration freelance transformée en CDI en mars 2023 ; 5 ans de production visuelle continue pour une fintech en forte croissance.</div>
+        <div data-t="t088" class="t-impact"><b>★ Impact</b>Collaboration freelance transformée en CDI en mars 2023 ; 5 ans de production visuelle continue pour une fintech en forte croissance.</div>
       </div>
 
       <div class="t-item reveal">
-        <div class="t-period">Juil. – oct. 2019</div>
-        <div class="t-role">Formateur en community management</div>
-        <div class="t-org">BABYLAB &amp; UNICEF Côte d'Ivoire · Abobo, Abidjan</div>
-        <div class="t-note">Programme « Employabilité et inclusion sociale par le numérique »</div>
+        <div data-t="t089" class="t-period">Juil. – oct. 2019</div>
+        <div data-t="t090" class="t-role">Formateur en community management</div>
+        <div data-t="t091" class="t-org">BABYLAB &amp; UNICEF Côte d'Ivoire · Abobo, Abidjan</div>
+        <div data-t="t092" class="t-note">Programme « Employabilité et inclusion sociale par le numérique »</div>
         <div class="t-desc">
           <ul>
-            <li>Conçu et animé des ateliers de communication digitale pour de jeunes porteurs de projets</li>
+            <li data-t="t093">Conçu et animé des ateliers de communication digitale pour de jeunes porteurs de projets</li>
           </ul>
         </div>
-        <div class="t-impact"><b>★ Impact</b>50 jeunes formés au community management dans un programme d'employabilité soutenu par l'UNICEF.</div>
+        <div data-t="t094" class="t-impact"><b>★ Impact</b>50 jeunes formés au community management dans un programme d'employabilité soutenu par l'UNICEF.</div>
       </div>
 
       <div class="t-item reveal">
-        <div class="t-period">Oct. 2018 – sept. 2019</div>
-        <div class="t-role">Consultant communication &amp; médias</div>
-        <div class="t-org">Perform Addict — conseil en communication · Abidjan</div>
+        <div data-t="t095" class="t-period">Oct. 2018 – sept. 2019</div>
+        <div data-t="t096" class="t-role">Consultant communication &amp; médias</div>
+        <div data-t="t097" class="t-org">Perform Addict — conseil en communication · Abidjan</div>
         <div class="t-desc">
           <ul>
-            <li>Déployé des campagnes en ligne pour plusieurs clients ; coordonné graphistes et photographes</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="t-item reveal">
-        <div class="t-period">Janv. 2017 – sept. 2018</div>
-        <div class="t-role">Responsable communication numérique</div>
-        <div class="t-org">ONG DPA-CI — Désir de Paix et Avenir en Côte d'Ivoire · Abidjan</div>
-        <div class="t-desc">
-          <ul>
-            <li>Conçu la stratégie digitale de l'ONG et rendu compte des résultats aux partenaires institutionnels</li>
+            <li data-t="t098">Déployé des campagnes en ligne pour plusieurs clients ; coordonné graphistes et photographes</li>
           </ul>
         </div>
       </div>
 
       <div class="t-item reveal">
-        <div class="t-period">Juin – déc. 2015</div>
-        <div class="t-role">Gestionnaire de plateformes numériques (bénévole)</div>
-        <div class="t-org">AKENDEWA</div>
-        <div class="t-desc">Création et production de contenus pour sensibiliser le public ivoirien à la culture de la paix et de la non-violence.</div>
+        <div data-t="t099" class="t-period">Janv. 2017 – sept. 2018</div>
+        <div data-t="t100" class="t-role">Responsable communication numérique</div>
+        <div data-t="t101" class="t-org">ONG DPA-CI — Désir de Paix et Avenir en Côte d'Ivoire · Abidjan</div>
+        <div class="t-desc">
+          <ul>
+            <li data-t="t102">Conçu la stratégie digitale de l'ONG et rendu compte des résultats aux partenaires institutionnels</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <div data-t="t103" class="t-period">Juin – déc. 2015</div>
+        <div data-t="t104" class="t-role">Gestionnaire de plateformes numériques (bénévole)</div>
+        <div data-t="t105" class="t-org">AKENDEWA</div>
+        <div data-t="t106" class="t-desc">Création et production de contenus pour sensibiliser le public ivoirien à la culture de la paix et de la non-violence.</div>
       </div>
 
     </div>
@@ -671,135 +686,135 @@
 <section id="projets">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow">Études de cas</div>
-      <h2>Projets &amp; réalisations</h2>
-      <p>Une sélection de projets représentatifs, du contexte aux résultats. Cliquez sur un visuel pour l'agrandir.</p>
+      <div data-t="t107" class="eyebrow">Études de cas</div>
+      <h2 data-t="t108">Projets &amp; réalisations</h2>
+      <p data-t="t109">Une sélection de projets représentatifs, du contexte aux résultats. Cliquez sur un visuel pour l'agrandir.</p>
     </div>
 
     <div class="project reveal">
       <div class="project-meta">
-        <h3>Newsletter bilingue &amp; vulgarisation scientifique</h3>
-        <div class="loc">WAVE Research — santé des plantes, 14 pays d'Afrique de l'Ouest et du Centre</div>
-        <button class="p-thumb" type="button" data-open="in-newsletter-1"><img src="assets/g/t/in-newsletter-1.jpg" alt="Newsletter WAVE Research" loading="lazy" width="640" height="400"><span>Voir la newsletter</span></button>
+        <h3 data-t="t110">Newsletter bilingue &amp; vulgarisation scientifique</h3>
+        <div data-t="t111" class="loc">WAVE Research — santé des plantes, 14 pays d'Afrique de l'Ouest et du Centre</div>
+        <button class="p-thumb" type="button" data-open="in-nl-cover"><img data-t-alt="a004" src="assets/g/t/proj-newsletter.jpg" alt="Newsletter WAVE RESEARCH, octobre 2026" loading="lazy" width="640" height="400"><span data-t="t112">Voir la newsletter</span></button>
       </div>
       <div class="project-cols">
-        <div><h4>Contexte &amp; rôle</h4><p>Rédaction en français et en anglais, mise en page et diffusion de la newsletter du centre de recherche, en lien avec les équipes scientifiques de terrain.</p></div>
-        <div><h4>Réalisations</h4><ul>
-          <li>Newsletter n° 8 : 10 pages, diffusée à 2 000 destinataires</li>
-          <li>20 portraits de chercheurs (#StoryTime), récits de terrain et vidéos</li>
-          <li>Reprise de publications scientifiques en contenus accessibles</li>
-          <li>Couverture de missions en Ouganda, au Bénin et au Nigeria</li>
+        <div><h4 data-t="t113">Contexte &amp; rôle</h4><p data-t="t114">Rédaction en français et en anglais, mise en page et diffusion de la newsletter du centre de recherche, en lien avec les équipes scientifiques de terrain.</p></div>
+        <div><h4 data-t="t115">Réalisations</h4><ul>
+          <li data-t="t116">Newsletter diffusée à 2 000 destinataires</li>
+          <li data-t="t117">20 portraits de chercheurs (#StoryTime), récits de terrain et vidéos</li>
+          <li data-t="t118">Reprise de publications scientifiques en contenus accessibles</li>
+          <li data-t="t119">Couverture de missions en Ouganda, au Bénin et au Nigeria</li>
         </ul></div>
       </div>
     </div>
 
     <div class="project reveal">
       <div class="project-meta">
-        <h3>Rapports annuels &amp; newsletters</h3>
-        <div class="loc">Banque africaine de développement — Africa Climate Change Fund (ACCF)</div>
-        <button class="p-thumb" type="button" data-open="in-accf-rapports"><img src="assets/g/t/in-accf-rapports.jpg" alt="Rapports annuels ACCF" loading="lazy" width="640" height="400"><span>Voir les rapports</span></button>
+        <h3 data-t="t120">Rapports annuels &amp; newsletters</h3>
+        <div data-t="t121" class="loc">Banque africaine de développement — Africa Climate Change Fund (ACCF)</div>
+        <button class="p-thumb" type="button" data-open="in-accf-rapports"><img data-t-alt="a005" src="assets/g/t/in-accf-rapports.jpg" alt="Rapports annuels ACCF" loading="lazy" width="640" height="400"><span data-t="t122">Voir les rapports</span></button>
       </div>
       <div class="project-cols">
-        <div><h4>Contexte &amp; rôle</h4><p>Design et mise en page des rapports annuels et des newsletters du fonds climatique de la BAD.</p></div>
-        <div><h4>Réalisations</h4><ul>
-          <li>Rapport annuel 2023 : 66 pages conçues et mises en page</li>
-          <li>2 rapports annuels et 3 newsletters produits depuis 2024</li>
+        <div><h4 data-t="t123">Contexte &amp; rôle</h4><p data-t="t124">Design et mise en page des rapports annuels et des newsletters du fonds climatique de la BAD.</p></div>
+        <div><h4 data-t="t125">Réalisations</h4><ul>
+          <li data-t="t126">Rapport annuel 2023 : 66 pages conçues et mises en page</li>
+          <li data-t="t127">2 rapports annuels et 3 newsletters produits depuis 2024</li>
         </ul></div>
       </div>
     </div>
 
     <div class="project reveal">
       <div class="project-meta">
-        <h3>Campagnes de plaidoyer &amp; identité événementielle</h3>
-        <div class="loc">Consortium d'organisations féminines &amp; Jeunesse Féminine Active</div>
-        <button class="p-thumb" type="button" data-open="so-pqtc-2"><img src="assets/g/t/so-pqtc-2.jpg" alt="Campagne Parce que tu comptes" loading="lazy" width="640" height="400"><span>Voir la campagne</span></button>
+        <h3 data-t="t128">Campagnes de plaidoyer &amp; identité événementielle</h3>
+        <div data-t="t129" class="loc">Consortium d'organisations féminines &amp; Jeunesse Féminine Active</div>
+        <button class="p-thumb" type="button" data-open="so-pqtc-2"><img data-t-alt="a006" src="assets/g/t/so-pqtc-2.jpg" alt="Campagne Parce que tu comptes" loading="lazy" width="640" height="400"><span data-t="t130">Voir la campagne</span></button>
       </div>
       <div class="project-cols">
-        <div><h4>Contexte &amp; rôle</h4><p>Conception de deux campagnes pour la santé et les droits des femmes en Côte d'Ivoire, de la stratégie digitale aux supports d'événement.</p></div>
-        <div><h4>Réalisations</h4><ul>
-          <li>Campagne « #ParceQueTuComptes » sur les droits sexuels et reproductifs (projet PAMOJA 2)</li>
-          <li>Information sur l'article 427 du nouveau code pénal</li>
-          <li>Identité du Dîner Gala « Dignité Menstruelle » : kakémono, sac, badges, certificats</li>
+        <div><h4 data-t="t131">Contexte &amp; rôle</h4><p data-t="t132">Conception de deux campagnes pour la santé et les droits des femmes en Côte d'Ivoire, de la stratégie digitale aux supports d'événement.</p></div>
+        <div><h4 data-t="t133">Réalisations</h4><ul>
+          <li data-t="t134">Campagne « #ParceQueTuComptes » sur les droits sexuels et reproductifs (projet PAMOJA 2)</li>
+          <li data-t="t135">Information sur l'article 427 du nouveau code pénal</li>
+          <li data-t="t136">Identité du Dîner Gala « Dignité Menstruelle » : kakémono, sac, badges, certificats</li>
         </ul></div>
       </div>
     </div>
 
     <div class="project reveal">
       <div class="project-meta">
-        <h3>Communication digitale &amp; branding de points de vente</h3>
-        <div class="loc">BIA Côte d'Ivoire</div>
-        <button class="p-thumb" type="button" data-open="so-bia-techday"><img src="assets/g/t/so-bia-techday.jpg" alt="Visuels Tech Day 2025 BIA" loading="lazy" width="640" height="400"><span>Voir les visuels</span></button>
+        <h3 data-t="t137">Communication digitale &amp; branding de points de vente</h3>
+        <div data-t="t138" class="loc">BIA Côte d'Ivoire</div>
+        <button class="p-thumb" type="button" data-open="so-bia-techday"><img data-t-alt="a007" src="assets/g/t/so-bia-techday.jpg" alt="Visuels Tech Day 2025 BIA" loading="lazy" width="640" height="400"><span data-t="t139">Voir les visuels</span></button>
       </div>
       <div class="project-cols">
-        <div><h4>Contexte &amp; rôle</h4><p>Conception de visuels pour les gammes d'équipements (FOTON, MAN, TOPCON) et habillage de l'agence BIA San-Pédro.</p></div>
-        <div><h4>Réalisations</h4><ul>
-          <li>~10 visuels réseaux sociaux et 2 maquettes textile pour le team building</li>
-          <li>Habillage de la façade et de l'intérieur de l'agence San-Pédro</li>
-          <li>~40 supports (affiches, kakémonos, bannières web) pour le Tech Day 2025</li>
+        <div><h4 data-t="t140">Contexte &amp; rôle</h4><p data-t="t141">Conception de visuels pour les gammes d'équipements (FOTON, MAN, TOPCON) et habillage de l'agence BIA San-Pédro.</p></div>
+        <div><h4 data-t="t142">Réalisations</h4><ul>
+          <li data-t="t143">~10 visuels réseaux sociaux et 2 maquettes textile pour le team building</li>
+          <li data-t="t144">Habillage de la façade et de l'intérieur de l'agence San-Pédro</li>
+          <li data-t="t145">~40 supports (affiches, kakémonos, bannières web) pour le Tech Day 2025</li>
         </ul></div>
       </div>
     </div>
 
     <div class="project reveal">
       <div class="project-meta">
-        <h3>Création de marque complète</h3>
-        <div class="loc">Kila — marque africaine de chips de banane</div>
-        <button class="p-thumb" type="button" data-open="de-kila-2"><img src="assets/g/t/de-kila-2.jpg" alt="Identité de marque Kila" loading="lazy" width="640" height="400"><span>Voir l'identité</span></button>
+        <h3 data-t="t146">Création de marque complète</h3>
+        <div data-t="t147" class="loc">Kila — marque africaine de chips de banane</div>
+        <button class="p-thumb" type="button" data-open="de-kila-2"><img data-t-alt="a008" src="assets/g/t/de-kila-2.jpg" alt="Identité de marque Kila" loading="lazy" width="640" height="400"><span data-t="t148">Voir l'identité</span></button>
       </div>
       <div class="project-cols">
-        <div><h4>Contexte &amp; rôle</h4><p>De la naissance du nom de marque à son déploiement visuel complet, du packaging à l'habillage véhicule.</p></div>
-        <div><h4>Réalisations</h4><ul>
-          <li>Nom, stratégie de marque et charte graphique</li>
-          <li>Packaging, visuels réseaux sociaux et présentoir point de vente</li>
-          <li>Habillage véhicule et carte de visite</li>
+        <div><h4 data-t="t149">Contexte &amp; rôle</h4><p data-t="t150">De la naissance du nom de marque à son déploiement visuel complet, du packaging à l'habillage véhicule.</p></div>
+        <div><h4 data-t="t151">Réalisations</h4><ul>
+          <li data-t="t152">Nom, stratégie de marque et charte graphique</li>
+          <li data-t="t153">Packaging, visuels réseaux sociaux et présentoir point de vente</li>
+          <li data-t="t154">Habillage véhicule et carte de visite</li>
         </ul></div>
       </div>
     </div>
 
     <div class="project reveal">
       <div class="project-meta">
-        <h3>Refonte d'identité visuelle</h3>
-        <div class="loc">Distrimat Inter — fret aérien, maritime &amp; transit</div>
-        <button class="p-thumb" type="button" data-open="de-distrimat-papeterie"><img src="assets/g/t/de-distrimat-papeterie.jpg" alt="Identité Distrimat Inter" loading="lazy" width="640" height="400"><span>Voir l'identité</span></button>
+        <h3 data-t="t155">Refonte d'identité visuelle</h3>
+        <div data-t="t156" class="loc">Distrimat Inter — fret aérien, maritime &amp; transit</div>
+        <button class="p-thumb" type="button" data-open="de-distrimat-papeterie"><img data-t-alt="a009" src="assets/g/t/de-distrimat-papeterie.jpg" alt="Identité Distrimat Inter" loading="lazy" width="640" height="400"><span data-t="t157">Voir l'identité</span></button>
       </div>
       <div class="project-cols">
-        <div><h4>Contexte &amp; rôle</h4><p>Refonte complète du logotype et de la charte graphique d'une entreprise de logistique.</p></div>
-        <div><h4>Réalisations</h4><ul>
-          <li>Logotype, charte graphique et papeterie</li>
-          <li>Carte de visite, sac shopping, textile et agenda de séminaire</li>
+        <div><h4 data-t="t158">Contexte &amp; rôle</h4><p data-t="t159">Refonte complète du logotype et de la charte graphique d'une entreprise de logistique.</p></div>
+        <div><h4 data-t="t160">Réalisations</h4><ul>
+          <li data-t="t161">Logotype, charte graphique et papeterie</li>
+          <li data-t="t162">Carte de visite, sac shopping, textile et agenda de séminaire</li>
         </ul></div>
       </div>
     </div>
 
     <div class="project reveal">
       <div class="project-meta">
-        <h3>Rapport annuel &amp; supports de communication</h3>
-        <div class="loc">FIRCA — Fonds Interprofessionnel pour la Recherche et le Conseil Agricoles</div>
-        <button class="p-thumb" type="button" data-open="in-firca"><img src="assets/g/t/in-firca.jpg" alt="Rapport annuel FIRCA" loading="lazy" width="640" height="400"><span>Voir les supports</span></button>
+        <h3 data-t="t163">Rapport annuel &amp; supports de communication</h3>
+        <div data-t="t164" class="loc">FIRCA — Fonds Interprofessionnel pour la Recherche et le Conseil Agricoles</div>
+        <button class="p-thumb" type="button" data-open="in-firca"><img data-t-alt="a010" src="assets/g/t/in-firca.jpg" alt="Rapport annuel FIRCA" loading="lazy" width="640" height="400"><span data-t="t165">Voir les supports</span></button>
       </div>
       <div class="project-cols">
-        <div><h4>Contexte &amp; rôle</h4><p>Mise en page du rapport annuel et conception des supports d'identification du personnel et des partenaires.</p></div>
-        <div><h4>Réalisations</h4><ul>
-          <li>Rapport annuel 2024 complet</li>
-          <li>Carte de visite de la Direction Exécutive</li>
-          <li>~140 badges pour le personnel et les partenaires</li>
+        <div><h4 data-t="t166">Contexte &amp; rôle</h4><p data-t="t167">Mise en page du rapport annuel et conception des supports d'identification du personnel et des partenaires.</p></div>
+        <div><h4 data-t="t168">Réalisations</h4><ul>
+          <li data-t="t169">Rapport annuel 2024 complet</li>
+          <li data-t="t170">Carte de visite de la Direction Exécutive</li>
+          <li data-t="t171">~140 badges pour le personnel et les partenaires</li>
         </ul></div>
       </div>
     </div>
 
     <div class="project reveal">
       <div class="project-meta">
-        <h3>Stands, rebranding &amp; supports institutionnels</h3>
-        <div class="loc">GIZ · Greeno by EDF · Scoopanab · Salon Africain du Football</div>
-        <button class="p-thumb" type="button" data-open="de-greeno-stand"><img src="assets/g/t/de-greeno-stand.jpg" alt="Stand Greeno by EDF" loading="lazy" width="640" height="400"><span>Voir les réalisations</span></button>
+        <h3 data-t="t172">Stands, rebranding &amp; supports institutionnels</h3>
+        <div data-t="t173" class="loc">GIZ · Greeno by EDF · Scoopanab · Salon Africain du Football</div>
+        <button class="p-thumb" type="button" data-open="de-greeno-stand"><img data-t-alt="a011" src="assets/g/t/de-greeno-stand.jpg" alt="Stand Greeno by EDF" loading="lazy" width="640" height="400"><span data-t="t174">Voir les réalisations</span></button>
       </div>
       <div class="project-cols">
-        <div><h4>Contexte &amp; rôle</h4><p>Conception de supports sur mesure pour des organisations de secteurs variés : coopérative agricole, énergie solaire, coopération internationale, événementiel sportif.</p></div>
-        <div><h4>Réalisations</h4><ul>
-          <li>GIZ (projet ProREI) : bloc-notes, stylo, banderole, chemise à rabats</li>
-          <li>Greeno by EDF : stand 4m×3, plaquette A5, flyers</li>
-          <li>Scoopanab : rebranding, plaquette, packaging, visuels sociaux</li>
-          <li>Salon Africain du Football 2024 : couverture et mise en page du bilan</li>
+        <div><h4 data-t="t175">Contexte &amp; rôle</h4><p data-t="t176">Conception de supports sur mesure pour des organisations de secteurs variés : coopérative agricole, énergie solaire, coopération internationale, événementiel sportif.</p></div>
+        <div><h4 data-t="t177">Réalisations</h4><ul>
+          <li data-t="t178">GIZ (projet ProREI) : bloc-notes, stylo, banderole, chemise à rabats</li>
+          <li data-t="t179">Greeno by EDF : stand 4m×3, plaquette A5, flyers</li>
+          <li data-t="t180">Scoopanab : rebranding, plaquette, packaging, visuels sociaux</li>
+          <li data-t="t181">Salon Africain du Football 2024 : couverture et mise en page du bilan</li>
         </ul></div>
       </div>
     </div>
@@ -810,54 +825,54 @@
 <section id="competences" style="background:var(--paper); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow">Savoir-faire</div>
-      <h2>Compétences</h2>
+      <div data-t="t182" class="eyebrow">Savoir-faire</div>
+      <h2 data-t="t183">Compétences</h2>
     </div>
     <div class="skills-grid">
       <div class="skill-cat reveal">
-        <h3>Stratégie &amp; relations</h3>
+        <h3 data-t="t184">Stratégie &amp; relations</h3>
         <ul>
-          <li>Stratégie de communication 360°</li>
-          <li>Relations médias</li>
-          <li>Visibilité des bailleurs</li>
-          <li>Campagnes de plaidoyer</li>
+          <li data-t="t185">Stratégie de communication 360°</li>
+          <li data-t="t186">Relations médias</li>
+          <li data-t="t187">Visibilité des bailleurs</li>
+          <li data-t="t188">Campagnes de plaidoyer</li>
         </ul>
       </div>
       <div class="skill-cat reveal" style="--d:.08s">
-        <h3>Digital &amp; contenus</h3>
+        <h3 data-t="t189">Digital &amp; contenus</h3>
         <ul>
-          <li>Communication digitale et réseaux sociaux</li>
-          <li>Création de contenus : visuels, vidéos, Reels</li>
-          <li>Newsletters et rédaction web</li>
-          <li>Formation et renforcement des capacités</li>
+          <li data-t="t190">Communication digitale et réseaux sociaux</li>
+          <li data-t="t191">Création de contenus : visuels, vidéos, Reels</li>
+          <li data-t="t192">Newsletters et rédaction web</li>
+          <li data-t="t193">Formation et renforcement des capacités</li>
         </ul>
       </div>
       <div class="skill-cat reveal" style="--d:.16s">
-        <h3>Création</h3>
+        <h3 data-t="t194">Création</h3>
         <ul>
-          <li>Design graphique et identité visuelle</li>
-          <li>Photo, vidéo et montage</li>
-          <li>Motion design</li>
-          <li>Mise en page éditoriale</li>
+          <li data-t="t195">Design graphique et identité visuelle</li>
+          <li data-t="t196">Photo, vidéo et montage</li>
+          <li data-t="t197">Motion design</li>
+          <li data-t="t198">Mise en page éditoriale</li>
         </ul>
       </div>
       <div class="skill-cat reveal" style="--d:.24s">
-        <h3>Savoir-être &amp; langues</h3>
+        <h3 data-t="t199">Savoir-être &amp; langues</h3>
         <ul>
-          <li>Créativité et sens esthétique</li>
-          <li>Rigueur et respect des délais</li>
-          <li>Gestion de plusieurs projets, travail sous pression</li>
-          <li>Français — langue maternelle</li>
-          <li>Anglais — B1+ (B2 en cours) ; rédige la version anglaise de la newsletter WAVE</li>
+          <li data-t="t200">Créativité et sens esthétique</li>
+          <li data-t="t201">Rigueur et respect des délais</li>
+          <li data-t="t202">Gestion de plusieurs projets, travail sous pression</li>
+          <li data-t="t203">Français — langue maternelle</li>
+          <li data-t="t204">Anglais — B1+ (B2 en cours) ; rédige la version anglaise de la newsletter WAVE</li>
         </ul>
       </div>
     </div>
-    <div class="tools-title reveal">Outils</div>
+    <div data-t="t205" class="tools-title reveal">Outils</div>
     <div class="tools-row reveal">
-      <span class="tool-chip">Photoshop</span><span class="tool-chip">Illustrator</span><span class="tool-chip">InDesign</span><span class="tool-chip">Lightroom</span>
-      <span class="tool-chip">Premiere Pro</span><span class="tool-chip">After Effects</span><span class="tool-chip">Final Cut</span><span class="tool-chip">CapCut</span>
-      <span class="tool-chip">Canva Pro</span><span class="tool-chip">Figma</span><span class="tool-chip">Meta Business Suite</span><span class="tool-chip">Hootsuite</span>
-      <span class="tool-chip">Google Workspace</span><span class="tool-chip soft">Google Analytics (notions)</span><span class="tool-chip soft">WordPress (notions)</span>
+      <span data-t="t206" class="tool-chip">Photoshop</span><span data-t="t207" class="tool-chip">Illustrator</span><span data-t="t208" class="tool-chip">InDesign</span><span data-t="t209" class="tool-chip">Lightroom</span>
+      <span data-t="t210" class="tool-chip">Premiere Pro</span><span data-t="t211" class="tool-chip">After Effects</span><span data-t="t212" class="tool-chip">Final Cut</span><span data-t="t213" class="tool-chip">CapCut</span>
+      <span data-t="t214" class="tool-chip">Canva Pro</span><span data-t="t215" class="tool-chip">Figma</span><span data-t="t216" class="tool-chip">Meta Business Suite</span><span data-t="t217" class="tool-chip">Hootsuite</span>
+      <span data-t="t218" class="tool-chip">Google Workspace</span><span data-t="t219" class="tool-chip soft">Google Analytics (notions)</span><span data-t="t220" class="tool-chip soft">WordPress (notions)</span>
     </div>
   </div>
 </section>
@@ -865,12 +880,12 @@
 <section id="portfolio" class="gallery-section">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow">Réalisations visuelles</div>
-      <h2>Portfolio visuel</h2>
-      <p>Cinq univers, une même exigence : un message clair, un visuel soigné, un impact mesurable. Choisissez une rubrique pour parcourir le travail réalisé — reportages de terrain, tournages, identités visuelles, campagnes digitales et supports institutionnels — puis cliquez sur une pièce pour l'agrandir.</p>
+      <div data-t="t221" class="eyebrow">Réalisations visuelles</div>
+      <h2 data-t="t222">Portfolio visuel</h2>
+      <p data-t="t223">Cinq univers, une même exigence : un message clair, un visuel soigné, un impact mesurable. Choisissez une rubrique pour parcourir le travail réalisé — reportages de terrain, tournages, identités visuelles, campagnes digitales et supports institutionnels — puis cliquez sur une pièce pour l'agrandir.</p>
     </div>
 
-    <div class="cat-cards reveal" id="catCards" role="group" aria-label="Rubriques du portfolio"></div>
+    <div data-t-aria-label="a012" class="cat-cards reveal" id="catCards" role="group" aria-label="Rubriques du portfolio"></div>
 
     <div class="cat-panel" id="catPanel" role="region" aria-labelledby="panelTitle">
       <div class="panel-head">
@@ -880,56 +895,56 @@
       <div class="masonry" id="galleryGrid"></div>
     </div>
     <noscript><p class="noscript-note">Activez JavaScript pour parcourir la galerie.</p></noscript>
-    <p class="g-note">Visuels issus de projets, missions et événements menés avec les organisations citées ; marques, logos et droits restent la propriété de leurs détenteurs respectifs.</p>
+    <p data-t="t224" class="g-note">Visuels issus de projets, missions et événements menés avec les organisations citées ; marques, logos et droits restent la propriété de leurs détenteurs respectifs. Les vidéos YouTube sont publiées sur la chaîne de WAVE RESEARCH.</p>
   </div>
 </section>
 
 <section id="certifications" style="background:var(--paper); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow">Formation</div>
-      <h2>Distinctions, éducation &amp; certifications</h2>
+      <div data-t="t225" class="eyebrow">Formation</div>
+      <h2 data-t="t226">Distinctions, éducation &amp; certifications</h2>
     </div>
 
     <div class="dist-grid">
       <figure class="dist-card reveal">
-        <img src="assets/g/so-blogueur.jpg" alt="Visuel officiel : Sea Pacôme, blogueur de l'année" loading="lazy" width="414" height="414">
+        <img data-t-alt="a013" src="assets/g/so-blogueur.jpg" alt="Visuel officiel : Sea Pacôme, blogueur de l'année" loading="lazy" width="414" height="414">
         <figcaption>
-          <div class="tagline">Distinction · 2023</div>
-          <h4>Blogueur de l'année 2023</h4>
-          <p>Lauréat du prix de la presse numérique ivoirienne — Awards de la Presse Numérique de Côte d'Ivoire, 2<sup>e</sup> édition.</p>
+          <div data-t="t227" class="tagline">Distinction · 2023</div>
+          <h4 data-t="t228">Blogueur de l'année 2023</h4>
+          <p data-t="t229">Lauréat du prix de la presse numérique ivoirienne — Awards de la Presse Numérique de Côte d'Ivoire, 2<sup>e</sup> édition.</p>
         </figcaption>
       </figure>
       <figure class="dist-card reveal" style="--d:.1s">
-        <img src="assets/g/so-charte.jpg" alt="Charte d'éthique des utilisateurs des réseaux sociaux" loading="lazy" width="1080" height="828">
+        <img data-t-alt="a014" src="assets/g/so-charte.jpg" alt="Charte d'éthique des utilisateurs des réseaux sociaux" loading="lazy" width="1080" height="828">
         <figcaption>
-          <div class="tagline">Publication · 2020</div>
-          <h4>Charte d'éthique des réseaux sociaux</h4>
-          <p>Co-auteur de la Charte d'éthique des utilisateurs des réseaux sociaux en Côte d'Ivoire — Centre ESD &amp; Fondation Friedrich Naumann.</p>
+          <div data-t="t230" class="tagline">Publication · 2020</div>
+          <h4 data-t="t231">Charte d'éthique des réseaux sociaux</h4>
+          <p data-t="t232">Co-auteur de la Charte d'éthique des utilisateurs des réseaux sociaux en Côte d'Ivoire — Centre ESD &amp; Fondation Friedrich Naumann.</p>
         </figcaption>
       </figure>
     </div>
 
-    <h3 class="sub-title reveal">Éducation</h3>
+    <h3 data-t="t233" class="sub-title reveal">Éducation</h3>
     <div class="cert-grid" style="margin-bottom:2.6rem;">
-      <div class="cert edu reveal"><h4>Licence Multimédia &amp; Arts numériques — appréciation Bien</h4><div class="org">Université Virtuelle de Côte d'Ivoire (UVCI) · 2019 – 2024</div><div class="org">Mention Informatique et sciences du numérique · 180 crédits</div></div>
-      <div class="cert edu reveal" style="--d:.08s"><h4>Baccalauréat série D</h4><div class="org">Lycée Municipal Simone Ehivet Gbagbo · 2010</div></div>
+      <div class="cert edu reveal"><h4 data-t="t234">Licence Multimédia &amp; Arts numériques — appréciation Bien</h4><div data-t="t235" class="org">Université Virtuelle de Côte d'Ivoire (UVCI) · 2019 – 2024</div><div data-t="t236" class="org">Mention Informatique et sciences du numérique · 180 crédits</div></div>
+      <div class="cert edu reveal" style="--d:.08s"><h4 data-t="t237">Baccalauréat série D</h4><div data-t="t238" class="org">Lycée Municipal Simone Ehivet Gbagbo · 2010</div></div>
     </div>
 
-    <h3 class="sub-title reveal">Certifications &amp; formations</h3>
+    <h3 data-t="t239" class="sub-title reveal">Certifications &amp; formations</h3>
     <div class="cert-grid">
-      <div class="cert reveal"><h4>Certificat de compétences en infographie, niveau 1</h4><div class="org">Université Virtuelle de Côte d'Ivoire · 2024</div></div>
-      <div class="cert reveal" style="--d:.05s"><h4>Montage vidéo avec Premiere Pro</h4><div class="org">Udemy · 2024</div></div>
-      <div class="cert reveal" style="--d:.1s"><h4>Gestionnaire de plateformes sociales</h4><div class="org">Fondation Konrad Adenauer</div></div>
-      <div class="cert reveal"><h4>Spécialiste de la lutte contre la désinformation en ligne</h4><div class="org">Institut National Démocratique (NDI)</div></div>
-      <div class="cert reveal" style="--d:.05s"><h4>Professionnel en stratégie de communication numérique</h4><div class="org">Université Virtuelle de Côte d'Ivoire · MEN-CI</div></div>
-      <div class="cert reveal" style="--d:.1s"><h4>Gestion de contenus liés à la justice pénale internationale</h4><div class="org">Centre ESD</div></div>
-      <div class="cert reveal"><h4>Leadership, éducation numérique et économie circulaire</h4><div class="org">Change Champions School</div></div>
-      <div class="cert reveal" style="--d:.05s"><h4>Entrepreneuriat et leadership</h4><div class="org">AFRIKAP</div></div>
-      <div class="cert reveal" style="--d:.1s"><h4>Communication non violente</h4><div class="org">Centre ESD · Fondation Rosa Maria</div></div>
-      <div class="cert reveal"><h4>Jeunes champions pour la paix et le développement durable</h4><div class="org">ONG Planète Paix</div></div>
-      <div class="cert reveal" style="--d:.05s"><h4>Écriture web journalistique</h4><div class="org">IGY School · Israël Guebo</div></div>
-      <div class="cert reveal" style="--d:.1s"><h4>MOOC Communication efficace pour ONG et organisations</h4><div class="org">Réseau YALI · 2018</div></div>
+      <div class="cert reveal"><h4 data-t="t240">Certificat de compétences en infographie, niveau 1</h4><div data-t="t241" class="org">Université Virtuelle de Côte d'Ivoire · 2024</div></div>
+      <div class="cert reveal" style="--d:.05s"><h4 data-t="t242">Montage vidéo avec Premiere Pro</h4><div data-t="t243" class="org">Udemy · 2024</div></div>
+      <div class="cert reveal" style="--d:.1s"><h4 data-t="t244">Gestionnaire de plateformes sociales</h4><div data-t="t245" class="org">Fondation Konrad Adenauer</div></div>
+      <div class="cert reveal"><h4 data-t="t246">Spécialiste de la lutte contre la désinformation en ligne</h4><div data-t="t247" class="org">Institut National Démocratique (NDI)</div></div>
+      <div class="cert reveal" style="--d:.05s"><h4 data-t="t248">Professionnel en stratégie de communication numérique</h4><div data-t="t249" class="org">Université Virtuelle de Côte d'Ivoire · MEN-CI</div></div>
+      <div class="cert reveal" style="--d:.1s"><h4 data-t="t250">Gestion de contenus liés à la justice pénale internationale</h4><div data-t="t251" class="org">Centre ESD</div></div>
+      <div class="cert reveal"><h4 data-t="t252">Leadership, éducation numérique et économie circulaire</h4><div data-t="t253" class="org">Change Champions School</div></div>
+      <div class="cert reveal" style="--d:.05s"><h4 data-t="t254">Entrepreneuriat et leadership</h4><div data-t="t255" class="org">AFRIKAP</div></div>
+      <div class="cert reveal" style="--d:.1s"><h4 data-t="t256">Communication non violente</h4><div data-t="t257" class="org">Centre ESD · Fondation Rosa Maria</div></div>
+      <div class="cert reveal"><h4 data-t="t258">Jeunes champions pour la paix et le développement durable</h4><div data-t="t259" class="org">ONG Planète Paix</div></div>
+      <div class="cert reveal" style="--d:.05s"><h4 data-t="t260">Écriture web journalistique</h4><div data-t="t261" class="org">IGY School · Israël Guebo</div></div>
+      <div class="cert reveal" style="--d:.1s"><h4 data-t="t262">MOOC Communication efficace pour ONG et organisations</h4><div data-t="t263" class="org">Réseau YALI · 2018</div></div>
     </div>
   </div>
 </section>
@@ -937,12 +952,12 @@
 <section class="cv-band" id="cv">
   <div class="wrap">
     <div class="reveal">
-      <h2>Mon parcours en un document</h2>
-      <p>Expériences, résultats, certifications et réalisations clés — le détail complet en PDF.</p>
+      <h2 data-t="t264">Mon parcours en un document</h2>
+      <p data-t="t265">Expériences, résultats, certifications et réalisations clés — le détail complet en PDF.</p>
     </div>
     <div class="cv-actions reveal" style="--d:.1s">
-      <a href="assets/CV-Sea-Pacome-Klahon-2026.pdf" class="btn btn-primary" download>Télécharger le CV (PDF)</a>
-      <a href="#contact" class="btn btn-ghost">Me contacter</a>
+      <a data-t="t266" href="assets/CV-Sea-Pacome-Klahon-2026.pdf" class="btn btn-primary" download>Télécharger le CV (PDF)</a>
+      <a data-t="t267" href="#contact" class="btn btn-ghost">Me contacter</a>
     </div>
   </div>
 </section>
@@ -950,39 +965,629 @@
 <section id="contact">
   <div class="wrap contact-grid">
     <div class="reveal">
-      <div class="eyebrow">Contact</div>
-      <h2 style="font-size:2rem;">Vous avez un projet, une opportunité ou souhaitez échanger&nbsp;?</h2>
-      <p style="margin-top:1.1rem; color:var(--ink-soft);">Je réponds volontiers aux sollicitations autour de la communication stratégique, institutionnelle ou scientifique. Basé à Abidjan, ouvert à la mobilité et au télétravail.</p>
+      <div data-t="t268" class="eyebrow">Contact</div>
+      <h2 data-t="t269" style="font-size:2rem;">Vous avez un projet, une opportunité ou souhaitez échanger&nbsp;?</h2>
+      <p data-t="t270" style="margin-top:1.1rem; color:var(--ink-soft);">Je réponds volontiers aux sollicitations autour de la communication stratégique, institutionnelle ou scientifique. Basé à Abidjan, ouvert à la mobilité et au télétravail.</p>
     </div>
     <ul class="contact-list reveal" style="--d:.1s">
-      <li><span class="k">Email</span><a href="mailto:klahon225@gmail.com">klahon225@gmail.com</a></li>
-      <li><span class="k">Téléphone</span><a href="tel:+2250759178768">+225 07 59 17 87 68</a></li>
-      <li><span class="k">Localisation</span><span>Abidjan · mobilité et télétravail</span></li>
-      <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/sea-pacome-klahon-483b236b" target="_blank" rel="noopener">sea-pacome-klahon</a></li>
-      <li><span class="k">Blog</span><a href="https://pacomesea.mondoblog.org" target="_blank" rel="noopener">pacomesea.mondoblog.org</a></li>
+      <li><span data-t="t271" class="k">Email</span><a data-t="t272" href="mailto:klahon225@gmail.com">klahon225@gmail.com</a></li>
+      <li><span data-t="t273" class="k">Téléphone</span><a data-t="t274" href="tel:+2250759178768">+225 07 59 17 87 68</a></li>
+      <li><span data-t="t275" class="k">Localisation</span><span data-t="t276">Abidjan · mobilité et télétravail</span></li>
+      <li><span data-t="t277" class="k">LinkedIn</span><a data-t="t278" href="https://www.linkedin.com/in/sea-pacome-klahon-483b236b" target="_blank" rel="noopener">sea-pacome-klahon</a></li>
+      <li><span data-t="t279" class="k">Blog</span><a data-t="t280" href="https://pacomesea.mondoblog.org" target="_blank" rel="noopener">pacomesea.mondoblog.org</a></li>
     </ul>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Pacôme Sea</span>
-    <span>Chargé de communication · Digital &amp; Multimédia</span>
+    <span data-t="t281">© 2026 Pacôme Sea</span>
+    <span data-t="t282">Chargé de communication · Digital &amp; Multimédia</span>
   </div>
 </footer>
 
 <!-- Visionneuse -->
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visionneuse du portfolio" hidden>
-  <button class="lb-btn lb-close" id="lbClose" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Pièce précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div data-t-aria-label="a015" class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visionneuse du portfolio" hidden>
+  <button data-t-aria-label="a016" class="lb-btn lb-close" id="lbClose" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button data-t-aria-label="a017" class="lb-btn lb-prev" id="lbPrev" aria-label="Pièce précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <figure class="lb-fig">
     <div class="lb-media" id="lbMedia"></div>
-    <figcaption class="lb-cap"><div><span class="t" id="lbTitle"></span><span class="s" id="lbSub"></span></div><span class="c" id="lbCount"></span></figcaption>
+    <figcaption class="lb-cap"><div><span class="t" id="lbTitle"></span><span class="s" id="lbSub"></span></div><div class="lb-right"><a data-t="t283" class="lb-yt" id="lbYt" href="#" target="_blank" rel="noopener" hidden>Regarder sur YouTube ↗</a><span class="c" id="lbCount"></span></div></figcaption>
   </figure>
-  <button class="lb-btn lb-next" id="lbNext" aria-label="Pièce suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button data-t-aria-label="a018" class="lb-btn lb-next" id="lbNext" aria-label="Pièce suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 
 <script>
+  /* ---------- Langue FR / EN ---------- */
+  const I18N = {
+ "t": {
+  "t002": "About",
+  "t003": "Experience",
+  "t004": "Projects",
+  "t005": "Skills",
+  "t006": "Portfolio",
+  "t007": "Education",
+  "t008": "Contact",
+  "t009": "Communications Officer · Digital &amp; Multimedia",
+  "t011": "I design communication strategies and produce the content myself: visuals, videos, newsletters, digital campaigns.",
+  "t012": "Communication strategy",
+  "t013": "Social media",
+  "t014": "Photo &amp; video",
+  "t015": "Graphic design",
+  "t016": "Donor visibility",
+  "t017": "View the portfolio",
+  "t018": "Download my CV (French)",
+  "t019": "Contact me",
+  "t020": "<b>Sea Pacôme Klahon</b>Abidjan · open to relocation and remote work",
+  "t021": "years of experience in communication (NGOs, research, fintech)",
+  "t022": "LinkedIn followers of WAVE Research: from 399 to nearly 1,800",
+  "t023": "people reached by a sponsored Meta campaign",
+  "t024": "recipients of the bilingual FR/EN newsletter",
+  "t025": "They trusted me",
+  "t028": "African Development Bank (ACCF)",
+  "t041": "Communications Officer · Abidjan",
+  "t042": "About",
+  "t043": "A career built between the field, research and storytelling.",
+  "t044": "Communications Officer with <strong>9 years of experience</strong> across a fintech, NGOs and a regional research institution, I design communication strategies and <strong>produce the content myself</strong>: visuals, videos, newsletters, digital campaigns.",
+  "t045": "At <strong>WAVE Research</strong>, funded by the Gates Foundation, the FCDO and the European Union, I grew the LinkedIn audience 4.5-fold, reached 100,000 people with a sponsored campaign and sent a bilingual newsletter to 2,000 recipients. At <strong>Julaya</strong>, I spent five years as a graphic designer, photographer and videographer, and helped rebrand the company in three countries.",
+  "t046": "I work at the crossroads of institutional communication, branding and multimedia creation — for organisations such as WAVE, the AfDB, GIZ, FIRCA or BIA Côte d'Ivoire — with constant attention to donor visibility.",
+  "t047": "360° strategy",
+  "t048": "Social media",
+  "t049": "Photo &amp; video",
+  "t050": "Graphic design",
+  "t051": "Donor visibility",
+  "t052": "Advocacy campaigns",
+  "t053": "Career",
+  "t054": "Professional experience",
+  "t055": "A career built across a regional research institution, NGOs and a fintech, with one common thread: producing content myself that serves the mission.",
+  "t056": "Jan. 2025 – present",
+  "t057": "Regional Communications Officer",
+  "t058": "WAVE Research (formerly WAVE Regional Center of Excellence) · Communication Officer · Abidjan",
+  "t059": "Regional plant health research centre · 14 countries · funded by the Gates Foundation, the FCDO and the European Union",
+  "t060": "Makes research accessible with the scientific teams: 20 researcher portraits (#StoryTime), field stories and videos",
+  "t061": "Writes the bilingual newsletter in French and English, sent to 2,000 recipients, and handles its layout",
+  "t062": "Designs visuals for social media and publications, in line with the visual identity and donor rules",
+  "t063": "Covers regional missions and events in Uganda, Benin and Nigeria",
+  "t064": "Runs the website and social media; manages sponsored Meta campaigns (content, budget, monitoring)",
+  "t065": "Tracks performance (Google Analytics, social media statistics) to adjust content",
+  "t066": "<b>★ Impact</b>LinkedIn audience multiplied by 4.5 (from 399 to nearly 1,800 followers in under two years); 100,000 people reached by a programme launch campaign on Meta.",
+  "t067": "2023 – present",
+  "t068": "Communications consultant",
+  "t069": "Jeunesse Féminine Active — NGO working on health, education and women's empowerment · Abidjan",
+  "t070": "Led the digital strategy of the advocacy campaign “Parce que tu comptes” (sexual and reproductive rights, PAMOJA 2 project, 2023-2024): visuals, videos, infographics",
+  "t071": "Has structured the communication function since 2024: strategy, key messages, target audiences, monthly calendar",
+  "t072": "Produces brochures and activity reports for partners; trains the teams",
+  "t073": "<b>★ Impact</b>#ParceQueTuComptes campaign with high engagement, community mobilisation and media pick-up; the NGO's communication function built from scratch.",
+  "t074": "Dec. 2022 – Nov. 2024",
+  "t075": "Communications &amp; media manager",
+  "t076": "UNBCI — National Union of Côte d'Ivoire Bloggers · Abidjan",
+  "t077": "Managed press relations and the network of media partners; handled journalists' requests",
+  "t078": "Organised and covered conferences and panels, including “Inclusive and supportive digital” with Simplon",
+  "t079": "Monitored newsletters (open and click rates) and dashboards",
+  "t080": "<b>★ Impact</b>Lasting media positioning for the Union, with data-driven newsletters.",
+  "t081": "Nov. 2019 – Dec. 2024",
+  "t082": "Graphic designer, photographer &amp; videographer",
+  "t083": "Julaya — fintech · Abidjan",
+  "t084": "Freelance from 2019 to February 2023, then permanent contract from March 2023 to December 2024",
+  "t085": "Designed infographics, campaign visual identities, B2B materials and social media visuals",
+  "t086": "Produced photos, videos and motion design for campaigns",
+  "t087": "Took part in the company's rebranding during its expansion into three West African countries",
+  "t088": "<b>★ Impact</b>Freelance collaboration converted to a permanent contract in March 2023; 5 years of continuous visual production for a fast-growing fintech.",
+  "t089": "Jul. – Oct. 2019",
+  "t090": "Community management trainer",
+  "t091": "BABYLAB &amp; UNICEF Côte d'Ivoire · Abobo, Abidjan",
+  "t092": "“Employability and social inclusion through digital” programme",
+  "t093": "Designed and led digital communication workshops for young project leaders",
+  "t094": "<b>★ Impact</b>50 young people trained in community management in a UNICEF-supported employability programme.",
+  "t095": "Oct. 2018 – Sept. 2019",
+  "t096": "Communications &amp; media consultant",
+  "t097": "Perform Addict — communications consultancy · Abidjan",
+  "t098": "Rolled out online campaigns for several clients; coordinated graphic designers and photographers",
+  "t099": "Jan. 2017 – Sept. 2018",
+  "t100": "Digital communications manager",
+  "t101": "NGO DPA-CI — Désir de Paix et Avenir en Côte d'Ivoire · Abidjan",
+  "t102": "Designed the NGO's digital strategy and reported results to institutional partners",
+  "t103": "Jun. – Dec. 2015",
+  "t104": "Digital platforms manager (volunteer)",
+  "t106": "Creation and production of content to raise awareness of a culture of peace and non-violence among the Ivorian public.",
+  "t107": "Case studies",
+  "t108": "Projects &amp; achievements",
+  "t109": "A selection of representative projects, from context to results. Click an image to enlarge it.",
+  "t110": "Bilingual newsletter &amp; science communication",
+  "t111": "WAVE Research — plant health, 14 countries in West and Central Africa",
+  "t112": "View the newsletter",
+  "t113": "Context &amp; role",
+  "t114": "Writing in French and English, layout and distribution of the research centre's newsletter, working with the scientific field teams.",
+  "t115": "Achievements",
+  "t116": "Newsletter sent to 2,000 recipients",
+  "t117": "20 researcher portraits (#StoryTime), field stories and videos",
+  "t118": "Scientific publications turned into accessible content",
+  "t119": "Coverage of missions in Uganda, Benin and Nigeria",
+  "t120": "Annual reports &amp; newsletters",
+  "t121": "African Development Bank — Africa Climate Change Fund (ACCF)",
+  "t122": "View the reports",
+  "t123": "Context &amp; role",
+  "t124": "Design and layout of the annual reports and newsletters of the AfDB's climate fund.",
+  "t125": "Achievements",
+  "t126": "2023 annual report: 66 pages designed and laid out",
+  "t127": "2 annual reports and 3 newsletters produced since 2024",
+  "t128": "Advocacy campaigns &amp; event identity",
+  "t129": "Consortium of women's organisations &amp; Jeunesse Féminine Active",
+  "t130": "View the campaign",
+  "t131": "Context &amp; role",
+  "t132": "Design of two campaigns for women's health and rights in Côte d'Ivoire, from digital strategy to event materials.",
+  "t133": "Achievements",
+  "t134": "“#ParceQueTuComptes” campaign on sexual and reproductive rights (PAMOJA 2 project)",
+  "t135": "Information on Article 427 of the new penal code",
+  "t136": "Identity of the “Menstrual Dignity” Gala Dinner: roll-up banner, bag, badges, certificates",
+  "t137": "Digital communication &amp; point-of-sale branding",
+  "t139": "View the visuals",
+  "t140": "Context &amp; role",
+  "t141": "Design of visuals for equipment ranges (FOTON, MAN, TOPCON) and branding of the BIA San-Pédro branch.",
+  "t142": "Achievements",
+  "t143": "~10 social media visuals and 2 textile mock-ups for the team building",
+  "t144": "Branding of the exterior and interior of the San-Pédro branch",
+  "t145": "~40 materials (posters, roll-up banners, web banners) for Tech Day 2025",
+  "t146": "Complete brand creation",
+  "t147": "Kila — African banana chips brand",
+  "t148": "View the identity",
+  "t149": "Context &amp; role",
+  "t150": "From the birth of the brand name to its full visual rollout, from packaging to vehicle wrap.",
+  "t151": "Achievements",
+  "t152": "Name, brand strategy and graphic charter",
+  "t153": "Packaging, social media visuals and point-of-sale display",
+  "t154": "Vehicle wrap and business card",
+  "t155": "Visual identity overhaul",
+  "t156": "Distrimat Inter — air and sea freight &amp; customs clearance",
+  "t157": "View the identity",
+  "t158": "Context &amp; role",
+  "t159": "Complete overhaul of the logotype and graphic charter of a logistics company.",
+  "t160": "Achievements",
+  "t161": "Logotype, graphic charter and stationery",
+  "t162": "Business card, shopping bag, textile and seminar diary",
+  "t163": "Annual report &amp; communication materials",
+  "t164": "FIRCA — Interprofessional Fund for Agricultural Research and Advisory Services",
+  "t165": "View the materials",
+  "t166": "Context &amp; role",
+  "t167": "Layout of the annual report and design of staff and partner identification materials.",
+  "t168": "Achievements",
+  "t169": "Complete 2024 annual report",
+  "t170": "Business card for the Executive Management",
+  "t171": "~140 badges for staff and partners",
+  "t172": "Stands, rebranding &amp; institutional materials",
+  "t173": "GIZ · Greeno by EDF · Scoopanab · African Football Fair",
+  "t174": "View the work",
+  "t175": "Context &amp; role",
+  "t176": "Design of tailor-made materials for organisations in various sectors: agricultural cooperative, solar energy, international cooperation, sports events.",
+  "t177": "Achievements",
+  "t178": "GIZ (ProREI project): notepad, pen, banner, folder",
+  "t179": "Greeno by EDF: 4m×3 stand, A5 brochure, flyers",
+  "t180": "Scoopanab: rebranding, brochure, packaging, social visuals",
+  "t181": "African Football Fair 2024: cover and layout of the review",
+  "t182": "Expertise",
+  "t183": "Skills",
+  "t184": "Strategy &amp; relations",
+  "t185": "360° communication strategy",
+  "t186": "Media relations",
+  "t187": "Donor visibility",
+  "t188": "Advocacy campaigns",
+  "t189": "Digital &amp; content",
+  "t190": "Digital communication and social media",
+  "t191": "Content creation: visuals, videos, Reels",
+  "t192": "Newsletters and web writing",
+  "t193": "Training and capacity building",
+  "t194": "Creative",
+  "t195": "Graphic design and visual identity",
+  "t196": "Photo, video and editing",
+  "t197": "Motion design",
+  "t198": "Editorial layout",
+  "t199": "Soft skills &amp; languages",
+  "t200": "Creativity and aesthetic sense",
+  "t201": "Rigour and meeting deadlines",
+  "t202": "Managing several projects, working under pressure",
+  "t203": "French — native language",
+  "t204": "English — B1+ (B2 in progress); writes the English version of the WAVE newsletter",
+  "t205": "Tools",
+  "t219": "Google Analytics (basics)",
+  "t220": "WordPress (basics)",
+  "t221": "Visual work",
+  "t222": "Visual portfolio",
+  "t223": "Five worlds, one standard: a clear message, a polished visual, a measurable impact. Choose a category to browse the work — field reports, shoots, visual identities, digital campaigns and institutional materials — then click an item to enlarge it.",
+  "t224": "Visuals from projects, missions and events carried out with the organisations cited; brands, logos and rights remain the property of their respective owners. The YouTube videos are published on the WAVE RESEARCH channel. Visuals are shown in their original language (mostly French).",
+  "t225": "Education",
+  "t226": "Awards, education &amp; certifications",
+  "t227": "Award · 2023",
+  "t228": "Blogger of the Year 2023",
+  "t229": "Winner of the Ivorian digital press prize — Côte d'Ivoire Digital Press Awards, 2<sup>nd</sup> edition.",
+  "t230": "Publication · 2020",
+  "t231": "Social media ethics charter",
+  "t232": "Co-author of the Charter of Ethics for Social Media Users in Côte d'Ivoire — Centre ESD &amp; Friedrich Naumann Foundation.",
+  "t233": "Education",
+  "t234": "Bachelor's degree in Multimedia &amp; Digital Arts — grade: Bien (Good)",
+  "t235": "Virtual University of Côte d'Ivoire (UVCI) · 2019 – 2024",
+  "t236": "Major in Computer Science and Digital Sciences · 180 credits",
+  "t237": "Baccalauréat, Series D (sciences)",
+  "t239": "Certifications &amp; training",
+  "t240": "Certificate of graphic design skills, level 1",
+  "t241": "Virtual University of Côte d'Ivoire · 2024",
+  "t242": "Video editing with Premiere Pro",
+  "t244": "Social platforms manager",
+  "t245": "Konrad Adenauer Foundation",
+  "t246": "Specialist in countering online disinformation",
+  "t247": "National Democratic Institute (NDI)",
+  "t248": "Digital communication strategy professional",
+  "t249": "Virtual University of Côte d'Ivoire · MEN-CI",
+  "t250": "Managing content related to international criminal justice",
+  "t252": "Leadership, digital education and circular economy",
+  "t254": "Entrepreneurship and leadership",
+  "t256": "Nonviolent communication",
+  "t257": "Centre ESD · Rosa Maria Foundation",
+  "t258": "Young champions for peace and sustainable development",
+  "t259": "Planète Paix NGO",
+  "t260": "Journalistic web writing",
+  "t262": "MOOC Effective communication for NGOs and organisations",
+  "t263": "YALI Network · 2018",
+  "t264": "My career in one document",
+  "t265": "Experience, results, certifications and key achievements — full details in PDF.",
+  "t266": "Download the CV (PDF, in French)",
+  "t267": "Contact me",
+  "t268": "Contact",
+  "t269": "Have a project, an opportunity, or want to talk?",
+  "t270": "I'm happy to respond to enquiries about strategic, institutional or scientific communication. Based in Abidjan, open to relocation and remote work.",
+  "t271": "Email",
+  "t273": "Phone",
+  "t275": "Location",
+  "t276": "Abidjan · relocation and remote work",
+  "t282": "Communications Officer · Digital &amp; Multimedia",
+  "t283": "Watch on YouTube ↗"
+ },
+ "a": {
+  "a000": "Open the menu",
+  "a001": "Main navigation",
+  "a002": "Portrait of Pacôme Sea",
+  "a003": "Pacôme Sea in an office",
+  "a004": "WAVE RESEARCH newsletter, October 2026",
+  "a005": "ACCF annual reports",
+  "a006": "“Parce que tu comptes” campaign",
+  "a007": "BIA Tech Day 2025 visuals",
+  "a008": "Kila brand identity",
+  "a009": "Distrimat Inter identity",
+  "a010": "FIRCA annual report",
+  "a011": "Greeno by EDF stand",
+  "a012": "Portfolio categories",
+  "a013": "Official visual: Sea Pacôme, Blogger of the Year",
+  "a014": "Charter of Ethics for social media users",
+  "a015": "Portfolio viewer",
+  "a016": "Close",
+  "a017": "Previous item",
+  "a018": "Next item"
+ },
+ "items": {
+  "ph-wave-manioc": [
+   "Cassava value chain agri-entrepreneurs' day",
+   null
+  ],
+  "ph-wave-convening": [
+   "Regional Convening — plant health",
+   null
+  ],
+  "ph-ceremonie": [
+   "Official ceremony — keynote address",
+   "Photo coverage"
+  ],
+  "ph-ruban": [
+   "Inauguration — ribbon cutting",
+   "Photo coverage"
+  ],
+  "ph-canex": [
+   null,
+   "Set & interviews"
+  ],
+  "ph-panel-numerique": [
+   "Panel “Towards an inclusive and supportive digital world”",
+   null
+  ],
+  "ph-unbci": [
+   "UNBCI — the bloggers' community",
+   "Association life"
+  ],
+  "ph-jca": [
+   "Arab Cultural Days",
+   "Abidjan · February 2023"
+  ],
+  "ph-ciel": [
+   "CIEL Camp — entrepreneurship & leadership",
+   "Bingerville · October 2017"
+  ],
+  "ph-emi": [
+   "Youth EMI Meet'up — media literacy",
+   "Cocody · October 2019"
+  ],
+  "ph-labo": [
+   "Immersion in a research laboratory",
+   "Report"
+  ],
+  "ph-equipe-terrain": [
+   "Team in the field — cassava fields",
+   "Field mission"
+  ],
+  "ph-reportage": [
+   "Photo coverage at an event",
+   "Candid shots"
+  ],
+  "ph-caravane": [
+   "Digital Youth Caravan",
+   "Facilitation"
+  ],
+  "ph-certificat-wave": [
+   "Certificate handover",
+   null
+  ],
+  "ph-atelier": [
+   "Capacity-building workshop",
+   "Facilitation"
+  ],
+  "vi-yt-observatoire": [
+   null,
+   "Inauguration · 4 min"
+  ],
+  "vi-yt-film-wave": [
+   null,
+   "Institutional film · 2 min 02"
+  ],
+  "vi-yt-3-minutes": [
+   null,
+   "Expert interview · 3 min 15"
+  ],
+  "vi-yt-cibig": [
+   null,
+   "CIBiG training · 3 min 54"
+  ],
+  "vi-yt-manioc": [
+   null,
+   "Field report · 3 min 20"
+  ],
+  "vi-clip-terrain": [
+   "Field report — cassava value chain",
+   "Video excerpt · 43 s"
+  ],
+  "vi-clip-convening": [
+   "Conference & workshops — coverage",
+   "Video excerpt · 16 s"
+  ],
+  "vi-tripod": [
+   "Plantation shoot — set-up",
+   "Behind the scenes"
+  ],
+  "vi-producteurs": [
+   "Shooting with producers",
+   "Behind the scenes"
+  ],
+  "vi-interview": [
+   "Filmed interview — testimonial",
+   "Behind the scenes"
+  ],
+  "vi-salon": [
+   "Trade fair coverage",
+   "Behind the scenes"
+  ],
+  "vi-terrain": [
+   "Ground-level shots",
+   "Behind the scenes"
+  ],
+  "de-bia-agence": [
+   "Branding of façade & interior — BIA San-Pédro branch",
+   null
+  ],
+  "de-greeno-stand": [
+   "4m×3 stand & communication materials",
+   null
+  ],
+  "de-greeno-flyers": [
+   "Brochure, flyers & promotions",
+   null
+  ],
+  "de-distrimat-logo": [
+   "Visual identity overhaul — logotype",
+   null
+  ],
+  "de-distrimat-papeterie": [
+   "Graphic charter, stationery & textile",
+   null
+  ],
+  "de-scoopanab-1": [
+   "Rebranding & communication materials",
+   null
+  ],
+  "de-scoopanab-2": [
+   "Logo, brochure, packaging & social media",
+   null
+  ],
+  "de-kila-1": [
+   "Brand creation — Kila",
+   "Banana chips"
+  ],
+  "de-kila-2": [
+   "Charter, packaging, display & vehicle wrap",
+   null
+  ],
+  "de-sdm-1": [
+   "Event identity — Menstrual Dignity",
+   null
+  ],
+  "de-sdm-2": [
+   "Gala Dinner — roll-up banner, bag, certificate",
+   null
+  ],
+  "de-brochures": [
+   "Brochures & solidarity gift cards",
+   "Printed materials"
+  ],
+  "so-bia-visuels": [
+   "Social media visuals — FOTON & MAN range",
+   null
+  ],
+  "so-bia-techday": [
+   "Tech Day 2025 — web & social visuals",
+   null
+  ],
+  "so-pqtc-1": [
+   "“Parce que tu comptes” campaign",
+   "Consortium of women's organisations"
+  ],
+  "so-pqtc-2": [
+   "Information campaign — Article 427 of the penal code",
+   null
+  ],
+  "so-pqtc-goodies": [
+   "#ParceQueTuComptes — launch & goodies",
+   null
+  ],
+  "so-charte": [
+   "Charter of Ethics for social media users",
+   null
+  ],
+  "so-blogueur": [
+   "Blogger of the Year 2023",
+   "Côte d'Ivoire Digital Press Awards"
+  ],
+  "so-blogueurs-prix": [
+   "Awards ceremony — Young Bloggers",
+   "Bloggers' community"
+  ],
+  "in-nl-cover": [
+   "WAVE RESEARCH Newsletter — cover",
+   "October 2026 · French edition"
+  ],
+  "in-nl-sommaire": [
+   "In this issue",
+   "Newsletter contents"
+  ],
+  "in-nl-wave": [
+   "From WAVE to WAVE RESEARCH",
+   "Twelve years of research serving plant health"
+  ],
+  "in-nl-abuja": [
+   "Regional launch in Abuja",
+   "WAVE RESEARCH steps onto the regional stage"
+  ],
+  "in-nl-observatoire": [
+   "Inauguration of the Dr. Katherine Kahn Observatory",
+   "A multi-regional watchtower for plant health"
+  ],
+  "in-nl-images": [
+   "Photo review",
+   "Abuja and Abidjan, 2026"
+  ],
+  "in-accf-rapports": [
+   "Annual reports & newsletters",
+   "Africa Climate Change Fund · AfDB"
+  ],
+  "in-firca": [
+   "2024 annual report, business card & badges",
+   null
+  ],
+  "in-saf": [
+   "Review of the 2024 African Football Fair",
+   "Cover & layout"
+  ],
+  "in-giz": [
+   "Communication materials — ProREI project",
+   null
+  ],
+  "in-amcham": [
+   null,
+   "Partners' event"
+  ],
+  "in-openfinance-2": [
+   "Open Finance Conference — guests",
+   null
+  ],
+  "in-aip": [
+   "The AIP's Grands RDV",
+   "Ivorian Press Agency"
+  ],
+  "in-byes-1": [
+   "BYES × EQUANS — partners' event",
+   "Photo coverage"
+  ],
+  "in-byes-2": [
+   "BYES × EQUANS — handover of materials",
+   "Photo coverage"
+  ],
+  "in-gavi": [
+   "Gavi · UNICEF awareness-raising",
+   "Field team"
+  ],
+  "in-unicef-babylab": [
+   "Employability & social inclusion through digital",
+   null
+  ],
+  "in-naumann": [
+   "Friedrich Naumann Foundation — meeting",
+   null
+  ]
+ },
+ "cats": {
+  "photo": {
+   "title": "Photography",
+   "kicker": "Reportage & field",
+   "desc": "Field reports, conferences, ceremonies and workshops: images that document the action and give a face to programmes."
+  },
+  "video": {
+   "title": "Video",
+   "kicker": "Shooting & coverage",
+   "desc": "Films and reports published on the WAVE RESEARCH YouTube channel, excerpts of event coverage to play, then behind the scenes: plantations, interviews and events."
+  },
+  "design": {
+   "title": "Design",
+   "kicker": "Identities & materials",
+   "desc": "Visual identities, graphic charters, packaging, stands and point-of-sale branding, for brands, cooperatives and institutions."
+  },
+  "social": {
+   "title": "Social Media",
+   "kicker": "Campaigns & visuals",
+   "desc": "Advocacy campaigns, event visuals and social content: #ParceQueTuComptes, BIA Tech Day, online ethics charter."
+  },
+  "insti": {
+   "title": "Institutional communication",
+   "kicker": "Reports, newsletters, events",
+   "desc": "Annual reports, newsletters, donor materials and coverage of official events: rigorous, readable communication that complies with visibility rules."
+  }
+ },
+ "ui": {
+  "fr": {
+   "piece": "pièce",
+   "pieces": "pièces",
+   "enlarge": "Agrandir : ",
+   "video": "Vidéo",
+   "browse": "Parcourir →"
+  },
+  "en": {
+   "piece": "item",
+   "pieces": "items",
+   "enlarge": "Enlarge: ",
+   "video": "Video",
+   "browse": "Browse →"
+  }
+ },
+ "meta": {
+  "title": "Pacôme Sea — Communications Officer · Digital & Multimedia",
+  "desc": "Pacôme Sea (Sea Pacôme Klahon), digital & multimedia communications officer in Abidjan: strategy, social media, photo & video, graphic design, donor visibility. 9 years of experience with NGOs, research and fintech.",
+  "ogTitle": "Pacôme Sea — Communications Officer · Digital & Multimedia",
+  "ogDesc": "Strategy, social media, photo & video, graphic design, donor visibility. 9 years of experience — WAVE Research, NGOs, fintech."
+ }
+};
+  const browserLang = () => ((navigator.language || 'fr').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr');
+  let LANG = 'fr';
+  try {
+    const q = new URLSearchParams(location.search).get('lang'), saved = localStorage.getItem('lang');
+    LANG = (q === 'en' || q === 'fr') ? q : (saved === 'en' || saved === 'fr') ? saved : browserLang();
+  } catch (e) { LANG = browserLang(); }
+  const ui = (k) => I18N.ui[LANG][k];
+  const itx = (it) => { const e = LANG === 'en' && I18N.items[it.id]; return e ? { title: e[0] != null ? e[0] : it.title, sub: e[1] != null ? e[1] : it.sub } : it; };
+  const ctx = (c) => LANG === 'en' ? Object.assign({}, c, I18N.cats[c.id]) : c;
+
   /* ---------- Menu mobile ---------- */
   const navToggle = document.getElementById('navToggle');
   const navMenu = document.getElementById('navMenu');
@@ -1021,7 +1626,7 @@
   }
 
   /* ---------- Compteurs ---------- */
-  const fmt = (v, dec) => v.toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const fmt = (v, dec) => v.toLocaleString(LANG === 'en' ? 'en-GB' : 'fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
   const counters = document.querySelectorAll('[data-to]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const runCounter = (el) => {
@@ -1054,7 +1659,7 @@
     { id:'photo',  n:'01', title:'Photographie', kicker:'Reportage & terrain', icon:'camera', cover:'ph-panel-numerique', pos:'50% 30%',
       desc:'Reportages de terrain, conférences, cérémonies et ateliers : des images qui documentent l\'action et donnent un visage aux programmes.' },
     { id:'video',  n:'02', title:'Vidéo', kicker:'Tournage & captation', icon:'video', cover:'vi-tripod', pos:'50% 40%',
-      desc:'Extraits de captations en lecture, puis les coulisses de tournage : plantations, interviews et événements, du plan de tournage au montage.' },
+      desc:'Films et reportages publiés sur la chaîne YouTube de WAVE RESEARCH, extraits de captations en lecture, puis les coulisses de tournage : plantations, interviews et événements.' },
     { id:'design', n:'03', title:'Design', kicker:'Identités & supports', icon:'design', cover:'de-distrimat-logo', pos:'8% 40%',
       desc:'Identités visuelles, chartes graphiques, packaging, stands et habillages de points de vente, pour des marques, des coopératives et des institutions.' },
     { id:'social', n:'04', title:'Social Media', kicker:'Campagnes & visuels', icon:'social', cover:'so-blogueur', pos:'50% 50%',
@@ -1191,6 +1796,56 @@
   "sub": "Animation",
   "w": 640,
   "h": 640
+ },
+ {
+  "id": "vi-yt-observatoire",
+  "cat": "video",
+  "type": "youtube",
+  "yt": "66yoYaepk3s",
+  "title": "The Dr Katherine Kahn Regional Plant Health Observatory has officially opened",
+  "sub": "Inauguration · 4 min",
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": "vi-yt-film-wave",
+  "cat": "video",
+  "type": "youtube",
+  "yt": "nDWhhTuR3ZY",
+  "title": "From WAVE to WAVE RESEARCH Film",
+  "sub": "Film institutionnel · 2 min 02",
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": "vi-yt-3-minutes",
+  "cat": "video",
+  "type": "youtube",
+  "yt": "4Jw2Yr8ZB-c",
+  "title": "\"3 MINUTES WITH AN EXPERT\"",
+  "sub": "Interview d'expert · 3 min 15",
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": "vi-yt-cibig",
+  "cat": "video",
+  "type": "youtube",
+  "yt": "z_XSCJS2his",
+  "title": "CIBiG 2026: a new cohort, new skills, new collaborations.",
+  "sub": "Formation CIBiG · 3 min 54",
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": "vi-yt-manioc",
+  "cat": "video",
+  "type": "youtube",
+  "yt": "IF3lSv5Kdo8",
+  "title": "Community-based surveillance of viral diseases affecting cassava – WAVE RESEARCH",
+  "sub": "Reportage de terrain · 3 min 20",
+  "w": 1280,
+  "h": 720
  },
  {
   "id": "vi-clip-terrain",
@@ -1415,20 +2070,52 @@
   "h": 414
  },
  {
-  "id": "in-newsletter-1",
+  "id": "in-nl-cover",
   "cat": "insti",
-  "title": "Newsletter bilingue FR/EN — WAVE Research",
-  "sub": "10 pages · 2 000 destinataires",
-  "w": 640,
-  "h": 400
+  "title": "Newsletter WAVE RESEARCH — couverture",
+  "sub": "Octobre 2026",
+  "w": 560,
+  "h": 791
  },
  {
-  "id": "in-newsletter-2",
+  "id": "in-nl-sommaire",
   "cat": "insti",
-  "title": "Newsletter — articles scientifiques vulgarisés",
-  "sub": "WAVE Research",
-  "w": 640,
-  "h": 400
+  "title": "Dans ce numéro",
+  "sub": "Sommaire de la newsletter",
+  "w": 560,
+  "h": 791
+ },
+ {
+  "id": "in-nl-wave",
+  "cat": "insti",
+  "title": "De WAVE à WAVE RESEARCH",
+  "sub": "Douze ans de recherche au service de la santé des plantes",
+  "w": 560,
+  "h": 791
+ },
+ {
+  "id": "in-nl-abuja",
+  "cat": "insti",
+  "title": "Lancement régional à Abuja",
+  "sub": "WAVE RESEARCH fait son entrée sur la scène régionale",
+  "w": 560,
+  "h": 791
+ },
+ {
+  "id": "in-nl-observatoire",
+  "cat": "insti",
+  "title": "Inauguration de l'Observatoire Dr. Katherine Kahn",
+  "sub": "Une vigie plurirégionale pour la santé des plantes",
+  "w": 560,
+  "h": 791
+ },
+ {
+  "id": "in-nl-images",
+  "cat": "insti",
+  "title": "Retour en images",
+  "sub": "Abuja et Abidjan, 2026",
+  "w": 560,
+  "h": 791
  },
  {
   "id": "in-accf-rapports",
@@ -1546,7 +2233,8 @@
   const byId = Object.fromEntries(ITEMS.map(it => [it.id, it]));
   const inCat = (c) => ITEMS.filter(it => it.cat === c);
   const srcOf = (it) => it.type === 'video' ? it.video : 'assets/g/' + it.id + '.jpg';
-  const thumbOf = (it) => it.thumb || ('assets/g/t/' + it.id + '.jpg');
+  const ytThumb = (it, q) => 'https://i.ytimg.com/vi/' + it.yt + '/' + (q || 'maxresdefault') + '.jpg';
+  const thumbOf = (it) => it.type === 'youtube' ? ytThumb(it) : (it.thumb || ('assets/g/t/' + it.id + '.jpg'));
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   const cardsEl = document.getElementById('catCards');
@@ -1555,34 +2243,47 @@
   const descEl = document.getElementById('panelDesc');
   let currentCat = 'photo';
 
-  const plural = (n) => n + (n > 1 ? ' pièces' : ' pièce');
-  CATS.forEach(c => {
-    const cover = byId[c.cover];
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'cat-card'; b.dataset.cat = c.id;
-    b.setAttribute('aria-pressed', c.id === currentCat ? 'true' : 'false');
-    b.innerHTML =
-      '<img src="' + thumbOf(cover) + '" alt="" loading="lazy" style="object-position:' + c.pos + '">' +
-      '<span class="cat-top"><span class="cat-num">' + c.n + '</span><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[c.icon] + '</svg></span></span>' +
-      '<span class="cat-body"><strong>' + esc(c.title) + '</strong><small>' + esc(c.kicker) + '</small><small class="cnt">' + plural(inCat(c.id).length) + '</small><span class="go">Parcourir →</span></span>';
-    b.addEventListener('click', () => selectCat(c.id, true));
-    cardsEl.appendChild(b);
-  });
+  const plural = (n) => n + ' ' + (n > 1 ? ui('pieces') : ui('piece'));
+  function renderCards() {
+    cardsEl.innerHTML = '';
+    CATS.forEach(c0 => {
+      const c = ctx(c0);
+      const cover = byId[c.cover];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'cat-card'; b.dataset.cat = c.id;
+      b.setAttribute('aria-pressed', c.id === currentCat ? 'true' : 'false');
+      b.innerHTML =
+        '<img src="' + thumbOf(cover) + '" alt="" loading="lazy" style="object-position:' + c.pos + '">' +
+        '<span class="cat-top"><span class="cat-num">' + c.n + '</span><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[c.icon] + '</svg></span></span>' +
+        '<span class="cat-body"><strong>' + esc(c.title) + '</strong><small>' + esc(c.kicker) + '</small><small class="cnt">' + plural(inCat(c.id).length) + '</small><span class="go">' + ui('browse') + '</span></span>';
+      b.addEventListener('click', () => selectCat(c.id, true));
+      cardsEl.appendChild(b);
+    });
+  }
+  renderCards();
 
   function renderPanel(catId) {
-    const c = CATS.find(x => x.id === catId);
+    const c = ctx(CATS.find(x => x.id === catId));
     const list = inCat(catId);
     titleEl.innerHTML = '<small>' + c.n + ' · ' + plural(list.length) + '</small>' + esc(c.title);
     descEl.textContent = c.desc;
     gridEl.innerHTML = '';
     list.forEach((it, i) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'm-item'; b.style.setProperty('--i', Math.min(i, 14));
-      b.setAttribute('aria-label', 'Agrandir : ' + it.title);
+      b.type = 'button'; b.className = 'm-item' + (it.type === 'youtube' ? ' yt' : ''); b.style.setProperty('--i', Math.min(i, 14));
+      const X = itx(it);
+      b.setAttribute('aria-label', ui('enlarge') + X.title);
       b.innerHTML =
-        '<img src="' + thumbOf(it) + '" alt="' + esc(it.title + ' — ' + it.sub) + '" width="' + it.w + '" height="' + it.h + '" loading="lazy" decoding="async">' +
-        (it.type === 'video' ? '<span class="m-badge">Vidéo</span><span class="m-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>' : '') +
-        '<span class="m-cap"><b>' + esc(it.title) + '</b><i>' + esc(it.sub) + '</i></span>';
+        '<img src="' + thumbOf(it) + '" alt="' + esc(X.title + ' — ' + X.sub) + '" width="' + it.w + '" height="' + it.h + '" loading="lazy" decoding="async">' +
+        (it.type === 'video' || it.type === 'youtube' ? '<span class="m-badge">' + ui('video') + '</span><span class="m-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>' : '') +
+        '<span class="m-cap"><b>' + esc(X.title) + '</b><i>' + esc(X.sub) + '</i></span>';
+      if (it.type === 'youtube') {
+        const im = b.querySelector('img');
+        im.addEventListener('error', () => {
+          if (im.dataset.fb) { im.style.display = 'none'; b.classList.add('noimg'); return; }
+          im.dataset.fb = '1'; im.src = ytThumb(it, 'mqdefault');
+        });
+      }
       b.addEventListener('click', () => openLb(list, i, b));
       gridEl.appendChild(b);
     });
@@ -1603,6 +2304,7 @@
   const lbTitle = document.getElementById('lbTitle');
   const lbSub = document.getElementById('lbSub');
   const lbCount = document.getElementById('lbCount');
+  const lbYt = document.getElementById('lbYt');
   const lbClose = document.getElementById('lbClose');
   const lbPrev = document.getElementById('lbPrev');
   const lbNext = document.getElementById('lbNext');
@@ -1610,21 +2312,30 @@
 
   function showLb() {
     const it = lbList[lbIndex];
+    const X = itx(it);
     lbMedia.innerHTML = '';
-    if (it.type === 'video') {
+    lbYt.hidden = it.type !== 'youtube';
+    if (it.type === 'youtube') {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + it.yt + '?autoplay=1&rel=0&modestbranding=1';
+      f.title = X.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      lbMedia.appendChild(f);
+      lbYt.href = 'https://www.youtube.com/watch?v=' + it.yt;
+    } else if (it.type === 'video') {
       const v = document.createElement('video');
       v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = 'metadata';
       v.poster = it.thumb; v.src = it.video;
-      v.setAttribute('aria-label', it.title);
+      v.setAttribute('aria-label', X.title);
       lbMedia.appendChild(v);
     } else {
       const im = document.createElement('img');
-      im.src = srcOf(it); im.alt = it.title + ' — ' + it.sub;
+      im.src = srcOf(it); im.alt = X.title + ' — ' + X.sub;
       lbMedia.appendChild(im);
     }
-    lbTitle.textContent = it.title; lbSub.textContent = it.sub;
+    lbTitle.textContent = X.title; lbSub.textContent = X.sub;
     lbCount.textContent = (lbIndex + 1) + ' / ' + lbList.length;
-    [1, -1].forEach(d => { const n = lbList[(lbIndex + d + lbList.length) % lbList.length]; if (n.type !== 'video') { const pre = new Image(); pre.src = srcOf(n); } });
+    [1, -1].forEach(d => { const n = lbList[(lbIndex + d + lbList.length) % lbList.length]; if (n.type !== 'video' && n.type !== 'youtube') { const pre = new Image(); pre.src = srcOf(n); } });
   }
   function openLb(list, index, opener) {
     lbList = list; lbIndex = index; lbOpener = opener || document.activeElement;
@@ -1646,7 +2357,7 @@
     else if (e.key === 'ArrowRight') step(1);
     else if (e.key === 'ArrowLeft') step(-1);
     else if (e.key === 'Tab') {
-      const f = [lbClose, lbPrev, lbNext]; const i = f.indexOf(document.activeElement);
+      const f = lbYt.hidden ? [lbClose, lbPrev, lbNext] : [lbClose, lbPrev, lbNext, lbYt]; const i = f.indexOf(document.activeElement);
       e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
     }
   });
@@ -1665,6 +2376,38 @@
       openLb(list, list.indexOf(it), btn);
     });
   });
+
+  /* ---------- Application de la langue ---------- */
+  const langBtn = document.getElementById('langBtn');
+  const ATTRS = ['alt', 'aria-label', 'title'];
+  const attrSel = ATTRS.map(a => '[data-t-' + a + ']').join(',');
+  const FRH = {}, FRA = {};
+  const metaEls = { desc: document.querySelector('meta[name="description"]'), ogT: document.querySelector('meta[property="og:title"]'), ogD: document.querySelector('meta[property="og:description"]') };
+  const FRM = { title: document.title, desc: metaEls.desc && metaEls.desc.content, ogT: metaEls.ogT && metaEls.ogT.content, ogD: metaEls.ogD && metaEls.ogD.content };
+  document.querySelectorAll('[data-t]').forEach(el => { FRH[el.dataset.t] = el.innerHTML; });
+  document.querySelectorAll(attrSel).forEach(el => ATTRS.forEach(a => { const k = el.getAttribute('data-t-' + a); if (k) FRA[k] = el.getAttribute(a); }));
+  function applyLang(l) {
+    LANG = l;
+    const en = l === 'en';
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-t]').forEach(el => { const k = el.dataset.t; el.innerHTML = (en && I18N.t[k] != null) ? I18N.t[k] : FRH[k]; });
+    document.querySelectorAll(attrSel).forEach(el => ATTRS.forEach(a => { const k = el.getAttribute('data-t-' + a); if (k) el.setAttribute(a, (en && I18N.a[k] != null) ? I18N.a[k] : FRA[k]); }));
+    const M = I18N.meta;
+    document.title = en ? M.title : FRM.title;
+    if (metaEls.desc) metaEls.desc.content = en ? M.desc : FRM.desc;
+    if (metaEls.ogT) metaEls.ogT.content = en ? M.ogTitle : FRM.ogT;
+    if (metaEls.ogD) metaEls.ogD.content = en ? M.ogDesc : FRM.ogD;
+    langBtn.textContent = en ? 'FR' : 'EN';
+    langBtn.lang = en ? 'fr' : 'en';
+    langBtn.setAttribute('aria-label', en ? 'Passer en français' : 'Switch to English');
+    counters.forEach(el => { el.textContent = (el.dataset.prefix || '') + fmt(parseFloat(el.dataset.to), parseInt(el.dataset.dec || '0', 10)); });
+    renderCards(); renderPanel(currentCat);
+  }
+  langBtn.addEventListener('click', () => {
+    applyLang(LANG === 'en' ? 'fr' : 'en');
+    try { localStorage.setItem('lang', LANG); } catch (e) {}
+  });
+  if (LANG === 'en') applyLang('en');
 </script>
 
 </body>
