@@ -3,10 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pacôme Sea — Communication stratégique &amp; multimédia</title>
+<title>Pacôme Sea — Chargé de communication · Digital &amp; Multimédia</title>
+<meta name="description" content="Pacôme Sea (Sea Pacôme Klahon), chargé de communication digital & multimédia à Abidjan : stratégie, réseaux sociaux, photo & vidéo, design graphique, visibilité des bailleurs. 9 ans d'expérience auprès d'ONG, de la recherche et de la fintech.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pacôme Sea — Chargé de communication · Digital & Multimédia">
+<meta property="og:description" content="Stratégie, réseaux sociaux, photo & vidéo, design graphique, visibilité des bailleurs. 9 ans d'expérience — WAVE Research, ONG, fintech.">
+<meta property="og:image" content="https://seaklahon-pixel.github.io/assets/headshot.jpg">
+<meta property="og:url" content="https://seaklahon-pixel.github.io/">
+<meta name="theme-color" content="#172620">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23172620'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23D2A05A'%3EPS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
     --bg:#EFEEE5;
@@ -19,6 +28,7 @@
     --line-soft: rgba(28,38,32,0.08);
     --hero-bg:#172620;
     --hero-ink:#F1EEE2;
+    --gold:#D2A05A;
     --radius:3px;
     --maxw:1120px;
   }
@@ -50,7 +60,7 @@
   }
 
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; scroll-padding-top:72px;}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;} }
 
   body{
@@ -71,16 +81,25 @@
   }
   a{color:inherit; text-decoration:none;}
   p{margin:0;}
+  img{max-width:100%;}
+  button{font-family:inherit;}
   section{padding: 5.5rem 1.5rem;}
   .wrap{max-width:var(--maxw); margin:0 auto;}
-  .narrow{max-width:640px;}
   .eyebrow{
     font-size:0.8rem;
     color:var(--accent);
     font-weight:500;
     margin-bottom:0.9rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
   }
-  .rule{border:none; border-top:1px solid var(--line); margin:0;}
+
+  /* ---------- Reveal on scroll ---------- */
+  .js .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; transition-delay:var(--d,0s); }
+  .js .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- Scroll progress ---------- */
+  .progress{ position:absolute; left:0; bottom:-1px; height:2px; width:100%; background:var(--accent); transform-origin:0 50%; transform:scaleX(0); }
 
   /* ---------- Nav ---------- */
   header{
@@ -96,9 +115,7 @@
   }
   .brand{font-family:'Fraunces', serif; font-size:1.15rem; letter-spacing:0.01em;}
   .brand span{color:var(--accent);}
-  nav ul{
-    list-style:none; display:flex; gap:2rem; margin:0; padding:0;
-  }
+  nav ul{ list-style:none; display:flex; gap:2rem; margin:0; padding:0; }
   nav a{
     font-size:0.92rem; color:var(--ink-soft);
     padding:0.3rem 0; border-bottom:1px solid transparent;
@@ -113,7 +130,7 @@
       background:var(--paper); border-bottom:1px solid var(--line);
       max-height:0; overflow:hidden; transition:max-height 0.25s ease;
     }
-    nav ul.open{ max-height:400px; }
+    nav ul.open{ max-height:420px; }
     nav ul li{ border-top:1px solid var(--line-soft); }
     nav a{ display:block; padding:1rem 1.5rem; }
     .nav-toggle{ display:inline-block; }
@@ -122,72 +139,109 @@
   /* ---------- Hero ---------- */
   .hero{
     background:var(--hero-bg); color:var(--hero-ink);
-    padding:6rem 1.5rem 5rem;
-    position:relative; overflow:hidden;
+    padding:5.5rem 1.5rem 3.5rem;
+    position:relative; overflow:hidden; isolation:isolate;
   }
-  .hero .wrap{ position:relative; z-index:2; }
-  .hero-grid{
-    display:grid; grid-template-columns:1.3fr 0.9fr; gap:3rem; align-items:end;
+  .hero::before{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:
+      radial-gradient(55% 70% at 88% 18%, rgba(210,160,90,0.20), transparent 62%),
+      radial-gradient(50% 60% at 4% 100%, rgba(60,104,86,0.38), transparent 70%),
+      radial-gradient(40% 40% at 50% 0%, rgba(255,255,255,0.04), transparent 70%);
   }
-  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+  .hero::after{
+    content:""; position:absolute; inset:0; z-index:-1; opacity:.5;
+    background-image:linear-gradient(rgba(241,238,226,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(241,238,226,0.035) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(70% 80% at 70% 40%, #000, transparent 75%);
+            mask-image:radial-gradient(70% 80% at 70% 40%, #000, transparent 75%);
+  }
+  .hero-grid{ display:grid; grid-template-columns:1.25fr 0.75fr; gap:3rem; align-items:center; }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; gap:2.6rem; } }
   .hero-kicker{
-    font-size:0.85rem; letter-spacing:0.02em; color:var(--accent);
+    font-size:0.82rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold);
     margin-bottom:1.4rem;
-    opacity:0; transform:translateY(8px);
-    animation: rise 0.7s ease forwards 0.05s;
+    opacity:0; transform:translateY(8px); animation: rise 0.7s ease forwards 0.05s;
   }
   .hero h1{
-    font-size:clamp(2.5rem, 6vw, 4.4rem);
-    letter-spacing:-0.01em;
-    opacity:0; transform:translateY(14px);
-    animation: rise 0.8s ease forwards 0.15s;
+    font-size:clamp(2.9rem, 7vw, 5.2rem);
+    letter-spacing:-0.02em; line-height:1.02;
+    opacity:0; transform:translateY(14px); animation: rise 0.8s ease forwards 0.15s;
   }
+  .hero h1 em{ font-style:italic; color:var(--gold); font-weight:400; }
   .hero .role{
-    margin-top:1.1rem; font-size:1.15rem; color:#D9D4C4; max-width:34ch;
-    opacity:0; transform:translateY(14px);
-    animation: rise 0.8s ease forwards 0.3s;
+    margin-top:1.4rem; font-size:1.18rem; color:#E1DCCB; max-width:40ch;
+    opacity:0; transform:translateY(14px); animation: rise 0.8s ease forwards 0.3s;
   }
-  .hero-tagline{
-    font-size:1.05rem; color:#C9C4B4; max-width:36ch; line-height:1.65;
-    padding-left:1.4rem; border-left:2px solid var(--accent);
-    opacity:0; transform:translateY(14px);
-    animation: rise 0.8s ease forwards 0.45s;
+  .hero .domains{
+    list-style:none; margin:1.2rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:0.35rem 1.4rem; max-width:56ch;
+    font-size:0.88rem; color:#B9B5A6; letter-spacing:0.01em;
+    opacity:0; transform:translateY(14px); animation: rise 0.8s ease forwards 0.4s;
   }
+  .hero .domains li{ display:inline-flex; align-items:center; gap:.55rem; }
+  .hero .domains li::before{ content:""; width:5px; height:5px; background:var(--gold); transform:rotate(45deg); flex:none; }
   @keyframes rise{ to{ opacity:1; transform:translateY(0); } }
   .hero-actions{
-    margin-top:2.6rem; display:flex; flex-wrap:wrap; gap:0.9rem;
-    opacity:0; transform:translateY(14px);
-    animation: rise 0.8s ease forwards 0.6s;
+    margin-top:2.2rem; display:flex; flex-wrap:wrap; gap:0.9rem;
+    opacity:0; transform:translateY(14px); animation: rise 0.8s ease forwards 0.55s;
   }
   .btn{
     display:inline-flex; align-items:center; gap:0.5rem;
-    padding:0.8rem 1.4rem; border-radius:var(--radius);
+    padding:0.85rem 1.45rem; border-radius:var(--radius);
     font-size:0.92rem; font-weight:500; cursor:pointer;
-    border:1px solid transparent;
+    border:1px solid transparent; transition:background .2s, border-color .2s, color .2s, transform .2s;
   }
+  .btn:hover{ transform:translateY(-1px); }
   .btn-primary{ background:var(--accent); color:#1B120A; }
   .btn-primary:hover{ background:#C08A44; }
   .btn-ghost{ border-color:rgba(241,238,226,0.35); color:var(--hero-ink); }
-  .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); }
+  .btn-ghost:hover{ border-color:var(--gold); color:var(--gold); }
   .btn-outline{ border-color:var(--line); color:var(--ink); }
   .btn-outline:hover{ border-color:var(--accent); color:var(--accent); }
 
-  .hero-stats{
-    margin-top:3.5rem; display:grid; grid-template-columns:repeat(3,1fr);
-    gap:1.5rem; border-top:1px solid rgba(241,238,226,0.18); padding-top:1.8rem;
-    opacity:0; transform:translateY(14px);
-    animation: rise 0.8s ease forwards 0.75s;
+  .hero-portrait{ position:relative; justify-self:end; width:min(100%, 360px); opacity:0; animation: rise 1s ease forwards 0.35s; }
+  @media (max-width:900px){ .hero-portrait{ justify-self:start; width:min(78%, 300px); } }
+  .hp-frame{
+    aspect-ratio:4/5; border-radius:999px 999px 14px 14px; overflow:hidden;
+    background:#223730; position:relative; box-shadow:0 30px 60px rgba(0,0,0,0.38);
   }
-  .hero-stats .num{ font-family:'Fraunces', serif; font-size:2rem; color:var(--accent); }
-  .hero-stats .lbl{ font-size:0.82rem; color:#C9C4B4; margin-top:0.3rem; }
+  .hp-frame img{ width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block; }
+  .hp-ring{
+    position:absolute; inset:-14px -14px 14px 14px; border:1px solid var(--gold); opacity:.65;
+    border-radius:999px 999px 14px 14px; z-index:-1;
+  }
+  .hp-badge{
+    position:absolute; left:-22px; bottom:34px; background:var(--paper); color:var(--ink);
+    padding:0.75rem 1.05rem; border-radius:10px; box-shadow:0 14px 34px rgba(0,0,0,0.3);
+    font-size:0.8rem; line-height:1.35; max-width:220px;
+  }
+  .hp-badge b{ display:block; font-family:'Fraunces', serif; font-weight:500; font-size:0.98rem; }
+  @media (max-width:900px){ .hp-badge{ left:auto; right:-8px; } }
+
+  .hero-stats{
+    margin-top:3.4rem; display:grid; grid-template-columns:repeat(4,1fr);
+    gap:1.5rem; border-top:1px solid rgba(241,238,226,0.18); padding-top:1.8rem;
+    opacity:0; transform:translateY(14px); animation: rise 0.8s ease forwards 0.75s;
+  }
+  @media (max-width:760px){ .hero-stats{ grid-template-columns:repeat(2,1fr); } }
+  .hero-stats .num{ font-family:'Fraunces', serif; font-size:clamp(2rem,4vw,2.7rem); color:var(--gold); line-height:1; }
+  .hero-stats .lbl{ font-size:0.82rem; color:#C9C4B4; margin-top:0.55rem; max-width:24ch; }
+  .hero-trust{
+    margin-top:2.4rem; padding-top:1.4rem; border-top:1px solid rgba(241,238,226,0.1);
+    display:flex; flex-wrap:wrap; gap:0.5rem 1.5rem; align-items:baseline;
+    font-size:0.85rem; color:#A8A494;
+    opacity:0; animation: rise 0.8s ease forwards 0.95s;
+  }
+  .hero-trust b{ font-weight:500; color:#CFCABA; letter-spacing:0.12em; text-transform:uppercase; font-size:0.72rem; }
+  .hero-trust span.sep{ opacity:.4; }
 
   /* ---------- Section headers ---------- */
-  .section-head{ max-width:640px; margin-bottom:3rem; }
-  .section-head h2{ font-size:clamp(1.8rem,3.5vw,2.4rem); }
+  .section-head{ max-width:660px; margin-bottom:3rem; }
+  .section-head h2{ font-size:clamp(1.8rem,3.5vw,2.5rem); }
   .section-head p{ margin-top:0.9rem; color:var(--ink-soft); font-size:1.02rem; }
 
   /* ---------- About ---------- */
-  .about-grid{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:3.5rem; }
+  .about-grid{ display:grid; grid-template-columns:0.8fr 1.2fr; gap:3.5rem; align-items:start; }
   @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; } }
   .monogram{
     aspect-ratio:4/5; border-radius:var(--radius);
@@ -195,29 +249,17 @@
     display:flex; align-items:flex-end; padding:1.6rem;
     position:relative; overflow:hidden;
   }
-  .monogram img{
-    position:absolute; inset:0; width:100%; height:100%;
-    object-fit:cover; object-position:center 20%;
-  }
-  .monogram::after{
-    content:""; position:absolute; inset:0;
-    background:linear-gradient(0deg, rgba(11,17,14,0.72) 0%, rgba(11,17,14,0.05) 45%, transparent 65%);
-  }
+  .monogram img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; }
+  .monogram::after{ content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(11,17,14,0.72) 0%, rgba(11,17,14,0.05) 45%, transparent 65%); }
   .monogram span{ color:#EFEAE0; font-size:0.85rem; position:relative; z-index:1; }
   .about-body p{ margin-bottom:1.1rem; color:var(--ink-soft); font-size:1.02rem; }
   .about-body strong{ color:var(--ink); font-weight:600; }
   .about-tags{ display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:1.6rem; }
-  .tag{
-    font-size:0.82rem; padding:0.35rem 0.8rem; border:1px solid var(--line);
-    border-radius:100px; color:var(--ink-soft);
-  }
+  .tag{ font-size:0.82rem; padding:0.35rem 0.8rem; border:1px solid var(--line); border-radius:100px; color:var(--ink-soft); }
 
   /* ---------- Experience timeline ---------- */
   .timeline{ position:relative; margin-top:1rem; }
-  .timeline::before{
-    content:""; position:absolute; left:7px; top:6px; bottom:6px;
-    width:1px; background:var(--line);
-  }
+  .timeline::before{ content:""; position:absolute; left:7px; top:6px; bottom:6px; width:1px; background:var(--line); }
   .t-item{ position:relative; padding:0 0 2.8rem 2.6rem; }
   .t-item:last-child{ padding-bottom:0; }
   .t-item::before{
@@ -225,12 +267,18 @@
     width:15px; height:15px; border-radius:50%;
     background:var(--paper); border:2px solid var(--accent);
   }
-  .t-period{ font-size:0.85rem; color:var(--accent); margin-bottom:0.4rem; }
+  .t-period{ font-size:0.85rem; color:var(--accent); margin-bottom:0.4rem; font-weight:500; }
   .t-role{ font-size:1.25rem; }
   .t-org{ color:var(--ink-soft); margin-top:0.15rem; font-size:0.98rem; }
-  .t-desc{ margin-top:0.9rem; color:var(--ink-soft); max-width:62ch; }
+  .t-note{ color:var(--ink-soft); font-size:0.85rem; margin-top:0.15rem; opacity:.85; }
+  .t-desc{ margin-top:0.9rem; color:var(--ink-soft); max-width:66ch; }
   .t-desc ul{ margin:0.7rem 0 0; padding-left:1.15rem; }
   .t-desc li{ margin-bottom:0.4rem; }
+  .t-impact{
+    margin-top:1rem; max-width:66ch; padding:0.8rem 1rem; border-left:2px solid var(--accent);
+    background:color-mix(in srgb, var(--accent) 8%, transparent); color:var(--ink); font-size:0.94rem; border-radius:0 var(--radius) var(--radius) 0;
+  }
+  .t-impact b{ color:var(--accent); font-weight:600; margin-right:.35rem; }
 
   /* ---------- Projects ---------- */
   .project{
@@ -241,90 +289,192 @@
   @media (max-width:820px){ .project{ grid-template-columns:1fr; gap:1.2rem; } }
   .project-meta h3{ font-size:1.5rem; }
   .project-meta .loc{ color:var(--ink-soft); font-size:0.92rem; margin-top:0.5rem; }
+  .p-thumb{
+    margin-top:1.3rem; display:block; position:relative; width:100%; max-width:380px; padding:0; border:1px solid var(--line);
+    border-radius:var(--radius); overflow:hidden; background:var(--paper); cursor:zoom-in;
+  }
+  .p-thumb img{ display:block; width:100%; height:auto; transition:transform .5s ease; }
+  .p-thumb:hover img{ transform:scale(1.035); }
+  .p-thumb span{
+    position:absolute; right:0.6rem; bottom:0.6rem; padding:0.32rem 0.8rem; font-size:0.72rem; letter-spacing:.04em; color:#F1EEE2; text-align:left;
+    background:rgba(23,38,32,0.9); border-radius:100px; backdrop-filter:blur(4px); transition:background .2s, color .2s;
+  }
+  .p-thumb:hover span{ background:var(--accent); color:#1B120A; }
   .project-cols{ display:grid; grid-template-columns:1fr 1fr; gap:1.6rem 2rem; }
   @media (max-width:560px){ .project-cols{ grid-template-columns:1fr; } }
-  .project-cols h4{
-    font-family:'IBM Plex Sans', sans-serif; font-weight:600; font-size:0.85rem;
-    color:var(--accent); margin-bottom:0.5rem;
-  }
+  .project-cols h4{ font-family:'IBM Plex Sans', sans-serif; font-weight:600; font-size:0.85rem; color:var(--accent); margin-bottom:0.5rem; }
   .project-cols p, .project-cols li{ color:var(--ink-soft); font-size:0.95rem; }
   .project-cols ul{ margin:0; padding-left:1.1rem; }
   .project-cols li{ margin-bottom:0.3rem; }
 
   /* ---------- Skills ---------- */
-  .skills-grid{
-    display:grid; grid-template-columns:repeat(4,1fr); gap:2.2rem;
-  }
+  .skills-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:2.2rem; }
   @media (max-width:900px){ .skills-grid{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:520px){ .skills-grid{ grid-template-columns:1fr; } }
   .skill-cat h3{ font-size:1.1rem; padding-bottom:0.9rem; border-bottom:1px solid var(--line); margin-bottom:1rem; }
   .skill-cat ul{ list-style:none; margin:0; padding:0; }
   .skill-cat li{ padding:0.42rem 0; color:var(--ink-soft); font-size:0.95rem; }
+  .tools-title{ margin:3rem 0 1rem; font-size:0.8rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); font-weight:500; }
+  .tools-row{ display:flex; flex-wrap:wrap; gap:0.6rem; }
+  .tool-chip{ font-size:0.86rem; padding:0.45rem 0.95rem; background:var(--bg); border:1px solid var(--line); border-radius:100px; color:var(--ink); transition:border-color .2s, transform .2s; }
+  .tool-chip:hover{ border-color:var(--accent); transform:translateY(-1px); }
+  .tool-chip.soft{ color:var(--ink-soft); }
 
-  .tools-row{ margin-top:3rem; display:flex; flex-wrap:wrap; gap:0.7rem; }
-  .tool-chip{
-    font-size:0.88rem; padding:0.5rem 1rem; background:var(--paper);
-    border:1px solid var(--line); border-radius:var(--radius); color:var(--ink);
+  /* ---------- Portfolio visuel (dark) ---------- */
+  .gallery-section{ background:var(--hero-bg); color:var(--hero-ink); position:relative; overflow:hidden; isolation:isolate; }
+  .gallery-section::before{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:radial-gradient(50% 40% at 100% 0%, rgba(210,160,90,0.14), transparent 70%), radial-gradient(45% 40% at 0% 100%, rgba(60,104,86,0.3), transparent 70%);
   }
+  .gallery-section .eyebrow{ color:var(--gold); }
+  .gallery-section .section-head{ max-width:760px; }
+  .gallery-section .section-head p{ color:#C9C4B4; font-size:1.08rem; }
 
-  /* ---------- Gallery ---------- */
-  .gallery-tabs{ display:flex; flex-wrap:wrap; gap:0.6rem; margin-bottom:2.2rem; }
-  .gallery-tabs .tag{ cursor:default; }
-  .gallery-grid{
-    display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:150px; gap:0.7rem;
+  .cat-cards{ display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:3rem; }
+  @media (max-width:900px){
+    .cat-cards{ grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:58%; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:.6rem; margin-right:-1.5rem; padding-right:1.5rem; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+    .cat-cards::-webkit-scrollbar{ display:none; }
+    .cat-card{ scroll-snap-align:start; }
   }
-  @media (max-width:820px){ .gallery-grid{ grid-template-columns:repeat(2,1fr); } }
-  .g-tile{
-    border-radius:var(--radius); position:relative; overflow:hidden;
-    display:flex; align-items:flex-end; padding:0.9rem;
+  .cat-card{
+    position:relative; aspect-ratio:3/4; border:1px solid rgba(241,238,226,0.14); border-radius:6px; overflow:hidden;
+    padding:0; background:#10201a; cursor:pointer; color:#F1EEE2; text-align:left;
+    transition:transform .35s ease, border-color .3s ease, box-shadow .35s ease;
   }
-  .g-tile img{
-    position:absolute; inset:0; width:100%; height:100%;
-    object-fit:cover; transition:transform 0.4s ease;
+  .cat-card img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.62; transition:opacity .4s ease, transform .8s ease; }
+  .cat-card::after{ content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(8,14,11,0.92) 0%, rgba(8,14,11,0.45) 45%, rgba(8,14,11,0.1) 100%); }
+  .cat-card:hover{ transform:translateY(-4px); border-color:rgba(210,160,90,0.55); }
+  .cat-card:hover img{ opacity:.9; transform:scale(1.06); }
+  .cat-card[aria-pressed="true"]{ border-color:var(--gold); box-shadow:0 0 0 1px var(--gold), 0 20px 44px rgba(0,0,0,.4); transform:translateY(-4px); }
+  .cat-card[aria-pressed="true"] img{ opacity:.95; }
+  .cat-body{ position:absolute; left:0; right:0; bottom:0; padding:1.1rem 1.1rem 1.2rem; z-index:2; display:flex; flex-direction:column; gap:.35rem; }
+  .cat-top{ position:absolute; top:1rem; left:1.1rem; right:1.1rem; z-index:2; display:flex; justify-content:space-between; align-items:center; }
+  .cat-num{ font-family:'Fraunces', serif; font-style:italic; color:var(--gold); font-size:1rem; }
+  .cat-icon{ width:34px; height:34px; border-radius:50%; background:rgba(241,238,226,0.14); backdrop-filter:blur(6px); display:grid; place-items:center; color:#F1EEE2; }
+  .cat-icon svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .cat-body strong{ font-family:'Fraunces', serif; font-weight:500; font-size:1.18rem; line-height:1.2; }
+  .cat-body small{ font-size:.78rem; color:#CFCABA; }
+  .cat-body small.cnt{ color:var(--gold); letter-spacing:.06em; text-transform:uppercase; font-size:.68rem; margin-top:.15rem; }
+  .cat-num{ text-shadow:0 1px 8px rgba(0,0,0,.7); }
+  .cat-body .go{ display:inline-flex; align-items:center; gap:.4rem; font-size:.76rem; color:var(--gold); opacity:0; transform:translateY(4px); transition:opacity .3s, transform .3s; }
+  .cat-card:hover .go, .cat-card[aria-pressed="true"] .go{ opacity:1; transform:none; }
+
+  .cat-panel{ scroll-margin-top:80px; }
+  .panel-head{ display:grid; grid-template-columns:1fr 1.1fr; gap:2rem 3rem; align-items:end; margin-bottom:2rem; padding-bottom:1.6rem; border-bottom:1px solid rgba(241,238,226,0.14); }
+  @media (max-width:820px){ .panel-head{ grid-template-columns:1fr; } }
+  .panel-head h3{ font-size:clamp(1.7rem,3.4vw,2.4rem); }
+  .panel-head h3 small{ display:block; font-family:'IBM Plex Sans', sans-serif; font-size:.8rem; color:var(--gold); letter-spacing:.12em; text-transform:uppercase; margin-bottom:.6rem; font-weight:500; }
+  .panel-head p{ color:#C9C4B4; font-size:1rem; max-width:56ch; }
+
+  .masonry{ columns:3 280px; column-gap:14px; }
+  @media (max-width:640px){ .masonry{ columns:2 150px; column-gap:10px; } }
+  .m-item{
+    position:relative; display:block; width:100%; padding:0; margin:0 0 14px; border:0; background:#0c1812; border-radius:4px; overflow:hidden;
+    cursor:zoom-in; break-inside:avoid; -webkit-column-break-inside:avoid; color:#F1EEE2; text-align:left;
+    animation:pop .6s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(var(--i,0) * 45ms);
   }
-  .g-tile:hover img{ transform:scale(1.04); }
-  .g-tile::after{
-    content:""; position:absolute; inset:0;
-    background:linear-gradient(0deg, rgba(11,17,14,0.68) 0%, transparent 55%);
+  @media (max-width:640px){ .m-item{ margin-bottom:10px; } }
+  @keyframes pop{ from{ opacity:0; transform:translateY(16px) scale(.985);} to{ opacity:1; transform:none; } }
+  .m-item img{ display:block; width:100%; height:auto; transition:transform .7s cubic-bezier(.2,.7,.2,1), filter .4s; }
+  .m-item:hover img, .m-item:focus-visible img{ transform:scale(1.045); }
+  .m-cap{
+    position:absolute; left:0; right:0; bottom:0; padding:2.6rem 0.95rem 0.8rem;
+    background:linear-gradient(0deg, rgba(8,14,11,0.88) 0%, rgba(8,14,11,0.5) 55%, transparent 100%);
+    display:flex; flex-direction:column; gap:.1rem; font-size:.82rem; line-height:1.3;
+    opacity:0; transform:translateY(8px); transition:opacity .35s ease, transform .35s ease;
   }
-  .g-tile span{ position:relative; z-index:1; color:#F1EEE2; font-size:0.82rem; }
-  .g-tile.big{ grid-column:span 2; grid-row:span 2; }
-  .g-note{ margin-top:1.6rem; font-size:0.88rem; color:var(--ink-soft); }
+  .m-cap b{ font-weight:500; font-size:.88rem; }
+  .m-cap i{ font-style:normal; color:var(--gold); font-size:.74rem; }
+  .m-item:hover .m-cap, .m-item:focus-visible .m-cap{ opacity:1; transform:none; }
+  @media (hover:none){ .m-cap{ opacity:1; transform:none; padding-top:2rem; } .m-cap i{ display:none; } }
+  @media (max-width:640px){
+    .m-cap{ padding:1.5rem .6rem .45rem; opacity:1; transform:none; }
+    .m-cap b{ font-size:.7rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .m-cap i{ display:none; }
+    .m-play{ width:46px; height:46px; margin:-23px 0 0 -23px; }
+  }
+  .m-play{
+    position:absolute; top:50%; left:50%; width:62px; height:62px; margin:-31px 0 0 -31px; border-radius:50%;
+    background:rgba(210,160,90,0.92); display:grid; place-items:center; box-shadow:0 10px 30px rgba(0,0,0,.4); transition:transform .3s;
+  }
+  .m-play svg{ width:22px; height:22px; fill:#1B120A; margin-left:3px; }
+  .m-item:hover .m-play{ transform:scale(1.1); }
+  .m-badge{ position:absolute; top:.7rem; left:.7rem; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; background:rgba(8,14,11,.72); color:var(--gold); padding:.25rem .55rem; border-radius:100px; backdrop-filter:blur(4px); }
+  .g-note{ margin-top:2rem; font-size:0.82rem; color:#A8A494; max-width:70ch; }
+  .noscript-note{ color:#C9C4B4; }
+
+  /* ---------- Lightbox ---------- */
+  .lb{ position:fixed; inset:0; z-index:100; background:rgba(6,11,9,0.95); display:flex; align-items:center; justify-content:center; padding:3.2rem 4.2rem 4.4rem; animation:fadeIn .25s ease; backdrop-filter:blur(6px); }
+  .lb[hidden]{ display:none; }
+  @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+  .lb-fig{ margin:0; display:flex; flex-direction:column; align-items:center; gap:1rem; max-width:100%; max-height:100%; }
+  .lb-media{ display:flex; align-items:center; justify-content:center; }
+  .lb-media img, .lb-media video{ max-width:min(86vw, 1500px); max-height:calc(100vh - 11rem); width:auto; height:auto; border-radius:4px; box-shadow:0 30px 80px rgba(0,0,0,.55); background:#000; animation:pop .45s cubic-bezier(.2,.7,.2,1) both; }
+  .lb-cap{ display:flex; gap:1.2rem; align-items:baseline; justify-content:space-between; flex-wrap:wrap; width:100%; color:#F1EEE2; }
+  .lb-cap .t{ font-family:'Fraunces', serif; font-size:1.1rem; }
+  .lb-cap .s{ color:var(--gold); font-size:.85rem; margin-left:.7rem; }
+  .lb-cap .c{ color:#A8A494; font-size:.82rem; font-variant-numeric:tabular-nums; }
+  .lb-btn{ position:absolute; border:1px solid rgba(241,238,226,0.25); background:rgba(241,238,226,0.08); color:#F1EEE2; width:48px; height:48px; border-radius:50%; cursor:pointer; display:grid; place-items:center; transition:background .2s, border-color .2s; }
+  .lb-btn:hover{ background:rgba(210,160,90,0.9); color:#1B120A; border-color:transparent; }
+  .lb-btn svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .lb-close{ top:1.1rem; right:1.2rem; }
+  .lb-prev{ left:1.2rem; top:50%; margin-top:-24px; }
+  .lb-next{ right:1.2rem; top:50%; margin-top:-24px; }
+  @media (max-width:760px){
+    .lb{ padding:3.6rem .6rem 5.6rem; }
+    .lb-media img, .lb-media video{ max-width:96vw; max-height:calc(100vh - 14rem); }
+    .lb-prev, .lb-next{ top:auto; bottom:1.1rem; margin-top:0; }
+    .lb-prev{ left:calc(50% - 60px); } .lb-next{ right:calc(50% - 60px); }
+    .lb-cap{ flex-direction:column; gap:.3rem; text-align:center; align-items:center; }
+    .lb-cap .s{ display:block; margin:.2rem 0 0; }
+  }
+  body.lb-open{ overflow:hidden; }
+
+  /* ---------- Distinctions ---------- */
+  .dist-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.3rem; margin-bottom:2.6rem; }
+  @media (max-width:820px){ .dist-grid{ grid-template-columns:1fr; } }
+  .dist-card{ display:grid; grid-template-columns:130px 1fr; gap:1.3rem; align-items:center; padding:1.1rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--bg); margin:0; }
+  .dist-card img{ width:130px; height:130px; object-fit:cover; border-radius:2px; display:block; }
+  .dist-card .tagline{ font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:500; }
+  .dist-card h4{ font-size:1.12rem; margin:.35rem 0 .4rem; }
+  .dist-card p{ font-size:.88rem; color:var(--ink-soft); line-height:1.5; }
+  @media (max-width:480px){ .dist-card{ grid-template-columns:90px 1fr; gap:.9rem; } .dist-card img{ width:90px; height:90px; } }
+  .sub-title{ font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:500; margin:0 0 1rem; }
 
   /* ---------- Certifications ---------- */
   .cert-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem; }
   @media (max-width:900px){ .cert-grid{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:560px){ .cert-grid{ grid-template-columns:1fr; } }
-  .cert{
-    border:1px solid var(--line); border-radius:var(--radius); padding:1.5rem;
-    background:var(--paper);
-  }
+  .cert{ border:1px solid var(--line); border-radius:var(--radius); padding:1.4rem 1.5rem; background:var(--bg); transition:border-color .2s, transform .2s; }
+  .cert:hover{ border-color:var(--accent); transform:translateY(-2px); }
   .cert h4{ font-size:1.02rem; font-weight:500; margin-bottom:0.5rem; }
   .cert .org{ color:var(--ink-soft); font-size:0.88rem; }
+  .cert.edu{ border-top:2px solid var(--accent); }
+  .cert.edu .org + .org{ margin-top:.2rem; }
 
   /* ---------- CV band ---------- */
-  .cv-band{
-    background:var(--hero-bg); color:var(--hero-ink);
-    padding:4.5rem 1.5rem;
-  }
+  .cv-band{ background:var(--hero-bg); color:var(--hero-ink); padding:4.5rem 1.5rem; position:relative; overflow:hidden; isolation:isolate; }
+  .cv-band::before{ content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(40% 80% at 90% 50%, rgba(210,160,90,0.16), transparent 70%); }
   .cv-band .wrap{ display:flex; align-items:center; justify-content:space-between; gap:2rem; flex-wrap:wrap; }
-  .cv-band h2{ font-size:1.9rem; color:var(--hero-ink); }
-  .cv-band p{ color:#C9C4B4; margin-top:0.6rem; max-width:42ch; }
+  .cv-band h2{ font-size:clamp(1.7rem,3vw,2.1rem); color:var(--hero-ink); }
+  .cv-band p{ color:#C9C4B4; margin-top:0.6rem; max-width:48ch; }
   .cv-actions{ display:flex; gap:0.8rem; flex-wrap:wrap; }
 
   /* ---------- Contact ---------- */
   .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; }
   @media (max-width:820px){ .contact-grid{ grid-template-columns:1fr; } }
   .contact-list{ list-style:none; margin:1.6rem 0 0; padding:0; }
-  .contact-list li{ border-top:1px solid var(--line); padding:1rem 0; display:flex; justify-content:space-between; align-items:center; }
-  .contact-list a{ color:var(--ink-soft); }
+  .contact-list li{ border-top:1px solid var(--line); padding:1rem 0; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+  .contact-list a{ color:var(--ink-soft); transition:color .15s; text-align:right; }
   .contact-list a:hover{ color:var(--accent); }
   .contact-list .k{ font-size:0.85rem; color:var(--ink-soft); }
+  .contact-list span:last-child{ text-align:right; color:var(--ink-soft); }
 
   footer{ padding:2.2rem 1.5rem; border-top:1px solid var(--line-soft); }
   footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.6rem; font-size:0.85rem; color:var(--ink-soft); }
 
   :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .gallery-section :focus-visible, .lb :focus-visible, .hero :focus-visible, .cv-band :focus-visible{ outline-color:var(--gold); }
 </style>
 </head>
 <body>
@@ -332,7 +482,8 @@
 <header>
   <div class="navbar">
     <a href="#accueil" class="brand">Pacôme <span>Sea</span></a>
-    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu">☰</button>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav aria-label="Navigation principale">
     <ul id="navMenu">
       <li><a href="#apropos">À propos</a></li>
       <li><a href="#experiences">Expériences</a></li>
@@ -342,47 +493,60 @@
       <li><a href="#certifications">Formations</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    </nav>
   </div>
+  <div class="progress" id="progress"></div>
 </header>
 
 <section class="hero" id="accueil">
   <div class="wrap">
-    <div class="hero-kicker">Communication stratégique · Multimédia · Impact</div>
     <div class="hero-grid">
       <div>
-        <h1>Pacôme Sea</h1>
-        <p class="role">Sea Pacôme Klahon — Chargé de communication stratégique multimédia pour l'impact, gestion de contenu &amp; engagement communautaire.</p>
+        <div class="hero-kicker">Chargé de communication · Digital &amp; Multimédia</div>
+        <h1>Pacôme <em>Sea</em></h1>
+        <p class="role">Je conçois des stratégies de communication et je produis moi-même les contenus : visuels, vidéos, newsletters, campagnes digitales.</p>
+        <ul class="domains"><li>Stratégie de communication</li><li>Réseaux sociaux</li><li>Photo &amp; vidéo</li><li>Design graphique</li><li>Visibilité des bailleurs</li></ul>
         <div class="hero-actions">
-          <a href="#projets" class="btn btn-primary">Voir mes projets</a>
-          <a href="#cv" class="btn btn-ghost">Télécharger mon CV</a>
+          <a href="#portfolio" class="btn btn-primary">Voir le portfolio</a>
+          <a href="assets/CV-Sea-Pacome-Klahon-2026.pdf" class="btn btn-ghost" download>Télécharger mon CV</a>
           <a href="#contact" class="btn btn-ghost">Me contacter</a>
         </div>
       </div>
-      <p class="hero-tagline">Je transforme des sujets complexes en contenus accessibles, engageants et utiles aux publics qui comptent.</p>
+      <div class="hero-portrait">
+        <div class="hp-ring"></div>
+        <div class="hp-frame"><img src="assets/headshot.jpg" alt="Portrait de Pacôme Sea" width="900" height="900"></div>
+        <div class="hp-badge"><b>Sea Pacôme Klahon</b>Abidjan · ouvert à la mobilité et au télétravail</div>
+      </div>
     </div>
     <div class="hero-stats">
-      <div><div class="num">7+</div><div class="lbl">années d'expérience</div></div>
-      <div><div class="num">50+</div><div class="lbl">professionnels formés</div></div>
-      <div><div class="num">17+</div><div class="lbl">organisations accompagnées</div></div>
+      <div><div class="num"><span data-to="9">9</span></div><div class="lbl">ans d'expérience en communication (ONG, recherche, fintech)</div></div>
+      <div><div class="num"><span data-to="4.5" data-dec="1" data-prefix="×">×4,5</span></div><div class="lbl">abonnés LinkedIn de WAVE Research : de 399 à près de 1 800</div></div>
+      <div><div class="num"><span data-to="100000">100 000</span></div><div class="lbl">personnes atteintes par une campagne sponsorisée Meta</div></div>
+      <div><div class="num"><span data-to="2000">2 000</span></div><div class="lbl">destinataires de la newsletter bilingue FR/EN</div></div>
+    </div>
+    <div class="hero-trust">
+      <b>Ils m'ont fait confiance</b>
+      <span>WAVE Research</span><span class="sep">·</span><span>Banque africaine de développement (ACCF)</span><span class="sep">·</span><span>GIZ</span><span class="sep">·</span><span>FIRCA</span><span class="sep">·</span><span>UNICEF</span><span class="sep">·</span><span>Julaya</span><span class="sep">·</span><span>BIA Côte d'Ivoire</span><span class="sep">·</span><span>Jeunesse Féminine Active</span>
     </div>
   </div>
 </section>
 
 <section id="apropos">
   <div class="wrap about-grid">
-    <div class="monogram"><img src="assets/headshot.jpg" alt="Portrait de Pacôme Sea"><span>Communication institutionnelle &amp; scientifique</span></div>
+    <div class="monogram reveal"><img src="assets/about-portrait.jpg" alt="Pacôme Sea dans un bureau" loading="lazy"><span>Chargé de communication · Abidjan</span></div>
     <div class="about-body">
-      <div class="eyebrow">À propos</div>
-      <h2 style="font-size:2rem; margin-bottom:1.3rem;">Un parcours construit entre terrain, recherche et récit.</h2>
-      <p>Depuis plus de <strong>sept ans</strong>, j'accompagne des ONG, des entreprises et des organisations internationales en Afrique de l'Ouest dans la conception et le pilotage de stratégies digitales multi-canaux : site web, réseaux sociaux, newsletters, campagnes.</p>
-      <p>Mon travail se situe à la croisée de la <strong>communication institutionnelle</strong>, du <strong>branding</strong> et de la <strong>création multimédia</strong> : rédaction, photographie, vidéo, direction artistique et coordination d'équipes et de prestataires, pour des structures comme WAVE, la BAD, GIZ, FIRCA ou BIA Côte d'Ivoire.</p>
-      <p>Animé par une sensibilité profonde aux enjeux humanitaires, je conçois chaque contenu comme un pont entre une expertise et un public : décideurs, partenaires techniques et financiers, communautés locales et grand public.</p>
-      <div class="about-tags">
-        <span class="tag">Communication institutionnelle</span>
-        <span class="tag">Vulgarisation scientifique</span>
-        <span class="tag">Production photo &amp; vidéo</span>
+      <div class="eyebrow reveal">À propos</div>
+      <h2 class="reveal" style="font-size:2rem; margin-bottom:1.3rem;">Un parcours construit entre terrain, recherche et récit.</h2>
+      <p class="reveal">Chargé de communication avec <strong>9 ans d'expérience</strong> auprès d'une fintech, d'ONG et d'une institution de recherche régionale, je conçois des stratégies de communication et je <strong>produis moi-même les contenus</strong> : visuels, vidéos, newsletters, campagnes digitales.</p>
+      <p class="reveal">À <strong>WAVE Research</strong>, financé par la Gates Foundation, le FCDO et l'Union européenne, j'ai multiplié par 4,5 l'audience LinkedIn, touché 100 000 personnes avec une campagne sponsorisée et diffusé une newsletter bilingue à 2 000 destinataires. Chez <strong>Julaya</strong>, j'ai été pendant cinq ans infographiste, photographe et vidéaste, et j'ai contribué au rebranding de l'entreprise dans trois pays.</p>
+      <p class="reveal">Je travaille à la croisée de la communication institutionnelle, du branding et de la création multimédia — pour des structures comme WAVE, la BAD, la GIZ, le FIRCA ou BIA Côte d'Ivoire — avec une attention constante à la visibilité des bailleurs.</p>
+      <div class="about-tags reveal">
+        <span class="tag">Stratégie 360°</span>
         <span class="tag">Réseaux sociaux</span>
-        <span class="tag">Événementiel international</span>
+        <span class="tag">Photo &amp; vidéo</span>
+        <span class="tag">Design graphique</span>
+        <span class="tag">Visibilité des bailleurs</span>
+        <span class="tag">Campagnes de plaidoyer</span>
       </div>
     </div>
   </div>
@@ -390,89 +554,112 @@
 
 <section id="experiences" style="background:var(--paper); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Parcours</div>
       <h2>Expériences professionnelles</h2>
-      <p>Une trajectoire construite entre organisations régionales, agences de développement et structures de formation.</p>
+      <p>Une trajectoire construite entre institution de recherche régionale, ONG et fintech, avec un fil conducteur : produire soi-même des contenus qui servent la mission.</p>
     </div>
     <div class="timeline">
 
-      <div class="t-item">
-        <div class="t-period">15 janv. 2025 – Présent</div>
-        <div class="t-role">Communication Officer — Chargé de Communication Régional</div>
-        <div class="t-org">WAVE Regional Center of Excellence — Abidjan</div>
+      <div class="t-item reveal">
+        <div class="t-period">Janv. 2025 – aujourd'hui</div>
+        <div class="t-role">Chargé de communication régional</div>
+        <div class="t-org">WAVE Research (ex-WAVE Regional Center of Excellence) · Communication Officer · Abidjan</div>
+        <div class="t-note">Centre de recherche régional sur la santé des plantes · 14 pays · financé par la Gates Foundation, le FCDO et l'Union européenne</div>
         <div class="t-desc">
           <ul>
-            <li>Visibilité et engagement autour des initiatives de l'organisation en Afrique de l'Ouest et du Centre</li>
-            <li>Gestion de contenu, stratégie digitale et conception de la newsletter institutionnelle du programme</li>
-            <li>Supports de vulgarisation sur les enjeux de recherche en santé des plantes et sécurité alimentaire</li>
+            <li>Vulgarise la recherche avec les équipes scientifiques : 20 portraits de chercheurs (#StoryTime), récits de terrain et vidéos</li>
+            <li>Rédige en français et en anglais la newsletter bilingue (10 pages), diffusée à 2 000 destinataires, et en assure la mise en page</li>
+            <li>Conçoit les visuels des réseaux sociaux et des publications, dans le respect de l'identité visuelle et des règles des bailleurs</li>
+            <li>Couvre les missions et événements régionaux en Ouganda, au Bénin et au Nigeria</li>
+            <li>Anime le site web et les réseaux sociaux ; pilote les campagnes sponsorisées sur Meta (contenus, budget, suivi)</li>
+            <li>Suit les performances (Google Analytics, statistiques des réseaux) pour ajuster les contenus</li>
+          </ul>
+        </div>
+        <div class="t-impact"><b>★ Impact</b>Audience LinkedIn multipliée par 4,5 (de 399 à près de 1 800 abonnés en moins de deux ans) ; 100 000 personnes atteintes par la campagne de lancement d'un programme sur Meta.</div>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-period">2023 – aujourd'hui</div>
+        <div class="t-role">Consultant en communication</div>
+        <div class="t-org">Jeunesse Féminine Active — ONG santé, éducation, autonomisation des femmes · Abidjan</div>
+        <div class="t-desc">
+          <ul>
+            <li>Piloté la stratégie digitale de la campagne de plaidoyer « Parce que tu comptes » (droits sexuels et reproductifs, projet PAMOJA 2, 2023-2024) : visuels, vidéos, infographies</li>
+            <li>Structure depuis 2024 la fonction communication : stratégie, messages clés, publics cibles, calendrier mensuel</li>
+            <li>Produit brochures et rapports d'activité pour les partenaires ; forme les équipes</li>
+          </ul>
+        </div>
+        <div class="t-impact"><b>★ Impact</b>Campagne #ParceQueTuComptes à fort engagement, avec mobilisation communautaire et reprise par les médias ; fonction communication de l'ONG structurée de A à Z.</div>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-period">Déc. 2022 – nov. 2024</div>
+        <div class="t-role">Responsable communication &amp; médias</div>
+        <div class="t-org">UNBCI — Union Nationale des Blogueurs de Côte d'Ivoire · Abidjan</div>
+        <div class="t-desc">
+          <ul>
+            <li>Géré les relations presse et le réseau de partenaires médias ; traité les demandes des journalistes</li>
+            <li>Organisé et couvert conférences et panels, dont « Numérique inclusif et solidaire » avec Simplon</li>
+            <li>Suivi les newsletters (taux d'ouverture et de clic) et les tableaux de bord</li>
+          </ul>
+        </div>
+        <div class="t-impact"><b>★ Impact</b>Positionnement médiatique durable de l'Union, avec des newsletters pilotées par les données.</div>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-period">Nov. 2019 – déc. 2024</div>
+        <div class="t-role">Infographiste, photographe &amp; vidéaste</div>
+        <div class="t-org">Julaya — fintech · Abidjan</div>
+        <div class="t-note">Freelance de 2019 à février 2023, puis CDI de mars 2023 à décembre 2024</div>
+        <div class="t-desc">
+          <ul>
+            <li>Conçu infographies, identités visuelles de campagne, supports B2B et visuels pour les réseaux sociaux</li>
+            <li>Produit photos, vidéos et motion design pour les campagnes</li>
+            <li>Participé au rebranding de l'entreprise lors de son expansion dans trois pays d'Afrique de l'Ouest</li>
+          </ul>
+        </div>
+        <div class="t-impact"><b>★ Impact</b>Collaboration freelance transformée en CDI en mars 2023 ; 5 ans de production visuelle continue pour une fintech en forte croissance.</div>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-period">Juil. – oct. 2019</div>
+        <div class="t-role">Formateur en community management</div>
+        <div class="t-org">BABYLAB &amp; UNICEF Côte d'Ivoire · Abobo, Abidjan</div>
+        <div class="t-note">Programme « Employabilité et inclusion sociale par le numérique »</div>
+        <div class="t-desc">
+          <ul>
+            <li>Conçu et animé des ateliers de communication digitale pour de jeunes porteurs de projets</li>
+          </ul>
+        </div>
+        <div class="t-impact"><b>★ Impact</b>50 jeunes formés au community management dans un programme d'employabilité soutenu par l'UNICEF.</div>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-period">Oct. 2018 – sept. 2019</div>
+        <div class="t-role">Consultant communication &amp; médias</div>
+        <div class="t-org">Perform Addict — conseil en communication · Abidjan</div>
+        <div class="t-desc">
+          <ul>
+            <li>Déployé des campagnes en ligne pour plusieurs clients ; coordonné graphistes et photographes</li>
           </ul>
         </div>
       </div>
 
-      <div class="t-item">
-        <div class="t-period">2024 – Présent</div>
-        <div class="t-role">Consultant en Communication</div>
-        <div class="t-org">Jeunesse Féminine Active — Abidjan, Côte d'Ivoire</div>
+      <div class="t-item reveal">
+        <div class="t-period">Janv. 2017 – sept. 2018</div>
+        <div class="t-role">Responsable communication numérique</div>
+        <div class="t-org">ONG DPA-CI — Désir de Paix et Avenir en Côte d'Ivoire · Abidjan</div>
         <div class="t-desc">
           <ul>
-            <li>Définition de la stratégie de communication pour le développement de l'organisation</li>
-            <li>Capitalisation des acquis et identification des publics et supports adaptés</li>
-            <li>Renforcement des capacités des équipes et des partenaires</li>
+            <li>Conçu la stratégie digitale de l'ONG et rendu compte des résultats aux partenaires institutionnels</li>
           </ul>
         </div>
       </div>
 
-      <div class="t-item">
-        <div class="t-period">Déc. 2022 – Présent</div>
-        <div class="t-role">Responsable Communication &amp; Médias</div>
-        <div class="t-org">UNBCI — Union Nationale des Blogueurs de Côte d'Ivoire</div>
-        <div class="t-desc">
-          <ul>
-            <li>Mise en œuvre du plan de communication et animation des réseaux sociaux de l'Union</li>
-            <li>Création de contenus, gestion des newsletters et appui numérique aux membres</li>
-            <li>Organisation de conférences, ateliers de formation et rencontres de réseautage</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="t-item">
-        <div class="t-period">Août 2019 – Nov. 2024</div>
-        <div class="t-role">Infographiste, Photographe &amp; Vidéaste</div>
-        <div class="t-org">Julaya — Abidjan</div>
-        <div class="t-desc">Conception d'infographies, de photographies et de vidéos pour la communication visuelle de l'entreprise, avec gestion rigoureuse des délais de production.</div>
-      </div>
-
-      <div class="t-item">
-        <div class="t-period">Juil. – Oct. 2019</div>
-        <div class="t-role">Consultant Formateur en Community Management</div>
-        <div class="t-org">BABYLAB &amp; UNICEF Côte d'Ivoire — Abidjan</div>
-        <div class="t-desc">
-          <ul>
-            <li>Programme « Employabilité et inclusion sociale par le numérique » avec l'UNICEF</li>
-            <li>Formation de 50 participants à la gestion de communauté en ligne</li>
-            <li>Conception des modules et animation des sessions interactives</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="t-item">
-        <div class="t-period">Oct. 2018 – Août 2019</div>
-        <div class="t-role">Consultant Communication &amp; Médias</div>
-        <div class="t-org">Perform Addict — Abidjan</div>
-        <div class="t-desc">Développement de contenus, gestion des médias sociaux et des campagnes publicitaires pour renforcer la présence de marque des entreprises clientes.</div>
-      </div>
-
-      <div class="t-item">
-        <div class="t-period">Janv. 2017 – Sept. 2018</div>
-        <div class="t-role">Responsable Communication Numérique</div>
-        <div class="t-org">ONG-DPA-CI — Désir de Paix et Avenir en Côte d'Ivoire</div>
-        <div class="t-desc">Déploiement de stratégies de communication numérique et pilotage de la présence de l'ONG sur les médias sociaux.</div>
-      </div>
-
-      <div class="t-item">
-        <div class="t-period">Juin – Déc. 2015</div>
-        <div class="t-role">Gestionnaire de Plateformes Numériques (bénévole)</div>
+      <div class="t-item reveal">
+        <div class="t-period">Juin – déc. 2015</div>
+        <div class="t-role">Gestionnaire de plateformes numériques (bénévole)</div>
         <div class="t-org">AKENDEWA</div>
         <div class="t-desc">Création et production de contenus pour sensibiliser le public ivoirien à la culture de la paix et de la non-violence.</div>
       </div>
@@ -483,90 +670,97 @@
 
 <section id="projets">
   <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Portfolio</div>
+    <div class="section-head reveal">
+      <div class="eyebrow">Études de cas</div>
       <h2>Projets &amp; réalisations</h2>
-      <p>Une sélection de projets représentatifs, du contexte aux résultats obtenus.</p>
+      <p>Une sélection de projets représentatifs, du contexte aux résultats. Cliquez sur un visuel pour l'agrandir.</p>
     </div>
 
-    <div class="project">
+    <div class="project reveal">
       <div class="project-meta">
-        <h3>Newsletter institutionnelle &amp; vulgarisation scientifique</h3>
-        <div class="loc">WAVE Regional Center of Excellence — Afrique de l'Ouest et du Centre</div>
+        <h3>Newsletter bilingue &amp; vulgarisation scientifique</h3>
+        <div class="loc">WAVE Research — santé des plantes, 14 pays d'Afrique de l'Ouest et du Centre</div>
+        <button class="p-thumb" type="button" data-open="in-newsletter-1"><img src="assets/g/t/in-newsletter-1.jpg" alt="Newsletter WAVE Research" loading="lazy" width="640" height="400"><span>Voir la newsletter</span></button>
       </div>
       <div class="project-cols">
-        <div><h4>Contexte &amp; rôle</h4><p>Conception et rédaction de la newsletter du programme régional de surveillance phytosanitaire, en lien avec les équipes de recherche.</p></div>
+        <div><h4>Contexte &amp; rôle</h4><p>Rédaction en français et en anglais, mise en page et diffusion de la newsletter du centre de recherche, en lien avec les équipes scientifiques de terrain.</p></div>
         <div><h4>Réalisations</h4><ul>
-          <li>Mise en page et rédaction de la newsletter institutionnelle (ex. numéro de février 2026)</li>
-          <li>Reprise de publications scientifiques (Frontiers in Agronomy) en contenus accessibles</li>
-          <li>Coordination éditoriale avec les équipes scientifiques de terrain</li>
+          <li>Newsletter n° 8 : 10 pages, diffusée à 2 000 destinataires</li>
+          <li>20 portraits de chercheurs (#StoryTime), récits de terrain et vidéos</li>
+          <li>Reprise de publications scientifiques en contenus accessibles</li>
+          <li>Couverture de missions en Ouganda, au Bénin et au Nigeria</li>
         </ul></div>
       </div>
     </div>
 
-    <div class="project">
+    <div class="project reveal">
+      <div class="project-meta">
+        <h3>Rapports annuels &amp; newsletters</h3>
+        <div class="loc">Banque africaine de développement — Africa Climate Change Fund (ACCF)</div>
+        <button class="p-thumb" type="button" data-open="in-accf-rapports"><img src="assets/g/t/in-accf-rapports.jpg" alt="Rapports annuels ACCF" loading="lazy" width="640" height="400"><span>Voir les rapports</span></button>
+      </div>
+      <div class="project-cols">
+        <div><h4>Contexte &amp; rôle</h4><p>Design et mise en page des rapports annuels et des newsletters du fonds climatique de la BAD.</p></div>
+        <div><h4>Réalisations</h4><ul>
+          <li>Rapport annuel 2023 : 66 pages conçues et mises en page</li>
+          <li>2 rapports annuels et 3 newsletters produits depuis 2024</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="project reveal">
+      <div class="project-meta">
+        <h3>Campagnes de plaidoyer &amp; identité événementielle</h3>
+        <div class="loc">Consortium d'organisations féminines &amp; Jeunesse Féminine Active</div>
+        <button class="p-thumb" type="button" data-open="so-pqtc-2"><img src="assets/g/t/so-pqtc-2.jpg" alt="Campagne Parce que tu comptes" loading="lazy" width="640" height="400"><span>Voir la campagne</span></button>
+      </div>
+      <div class="project-cols">
+        <div><h4>Contexte &amp; rôle</h4><p>Conception de deux campagnes pour la santé et les droits des femmes en Côte d'Ivoire, de la stratégie digitale aux supports d'événement.</p></div>
+        <div><h4>Réalisations</h4><ul>
+          <li>Campagne « #ParceQueTuComptes » sur les droits sexuels et reproductifs (projet PAMOJA 2)</li>
+          <li>Information sur l'article 427 du nouveau code pénal</li>
+          <li>Identité du Dîner Gala « Dignité Menstruelle » : kakémono, sac, badges, certificats</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="project reveal">
       <div class="project-meta">
         <h3>Communication digitale &amp; branding de points de vente</h3>
         <div class="loc">BIA Côte d'Ivoire</div>
+        <button class="p-thumb" type="button" data-open="so-bia-techday"><img src="assets/g/t/so-bia-techday.jpg" alt="Visuels Tech Day 2025 BIA" loading="lazy" width="640" height="400"><span>Voir les visuels</span></button>
       </div>
       <div class="project-cols">
         <div><h4>Contexte &amp; rôle</h4><p>Conception de visuels pour les gammes d'équipements (FOTON, MAN, TOPCON) et habillage de l'agence BIA San-Pédro.</p></div>
         <div><h4>Réalisations</h4><ul>
           <li>~10 visuels réseaux sociaux et 2 maquettes textile pour le team building</li>
-          <li>Habillage façade et intérieur de l'agence San-Pédro</li>
-          <li>40 supports (affiches, kakémonos, bannières web) pour l'événement Tech Day 2025</li>
+          <li>Habillage de la façade et de l'intérieur de l'agence San-Pédro</li>
+          <li>~40 supports (affiches, kakémonos, bannières web) pour le Tech Day 2025</li>
         </ul></div>
       </div>
     </div>
 
-    <div class="project">
-      <div class="project-meta">
-        <h3>Rapports annuels &amp; newsletters</h3>
-        <div class="loc">Banque Africaine de Développement — Africa Climate Change Fund (ACCF)</div>
-      </div>
-      <div class="project-cols">
-        <div><h4>Contexte &amp; rôle</h4><p>Design et mise en page des rapports annuels et newsletters du fonds climatique de la BAD.</p></div>
-        <div><h4>Réalisations</h4><ul>
-          <li>2 rapports annuels (2023, 2024) entièrement mis en page</li>
-          <li>3 newsletters produites de 2024 à aujourd'hui</li>
-        </ul></div>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-meta">
-        <h3>Rapport annuel &amp; identité événementielle</h3>
-        <div class="loc">FIRCA — Fonds Interprofessionnel pour la Recherche et le Conseil Agricoles</div>
-      </div>
-      <div class="project-cols">
-        <div><h4>Contexte &amp; rôle</h4><p>Mise en page du rapport annuel et conception des supports d'identification du personnel et des partenaires.</p></div>
-        <div><h4>Réalisations</h4><ul>
-          <li>Rapport annuel 2024 complet</li>
-          <li>Carte de visite de la Direction Exécutive</li>
-          <li>140 badges pour le personnel et les partenaires</li>
-        </ul></div>
-      </div>
-    </div>
-
-    <div class="project">
+    <div class="project reveal">
       <div class="project-meta">
         <h3>Création de marque complète</h3>
         <div class="loc">Kila — marque africaine de chips de banane</div>
+        <button class="p-thumb" type="button" data-open="de-kila-2"><img src="assets/g/t/de-kila-2.jpg" alt="Identité de marque Kila" loading="lazy" width="640" height="400"><span>Voir l'identité</span></button>
       </div>
       <div class="project-cols">
         <div><h4>Contexte &amp; rôle</h4><p>De la naissance du nom de marque à son déploiement visuel complet, du packaging à l'habillage véhicule.</p></div>
         <div><h4>Réalisations</h4><ul>
-          <li>Nom, stratégie et charte graphique de la marque</li>
+          <li>Nom, stratégie de marque et charte graphique</li>
           <li>Packaging, visuels réseaux sociaux et présentoir point de vente</li>
           <li>Habillage véhicule et carte de visite</li>
         </ul></div>
       </div>
     </div>
 
-    <div class="project">
+    <div class="project reveal">
       <div class="project-meta">
         <h3>Refonte d'identité visuelle</h3>
         <div class="loc">Distrimat Inter — fret aérien, maritime &amp; transit</div>
+        <button class="p-thumb" type="button" data-open="de-distrimat-papeterie"><img src="assets/g/t/de-distrimat-papeterie.jpg" alt="Identité Distrimat Inter" loading="lazy" width="640" height="400"><span>Voir l'identité</span></button>
       </div>
       <div class="project-cols">
         <div><h4>Contexte &amp; rôle</h4><p>Refonte complète du logotype et de la charte graphique d'une entreprise de logistique.</p></div>
@@ -577,16 +771,35 @@
       </div>
     </div>
 
-    <div class="project">
+    <div class="project reveal">
       <div class="project-meta">
-        <h3>Campagnes de sensibilisation &amp; identité événementielle</h3>
-        <div class="loc">Consortium d'organisations féminines &amp; Jeunesse Féminine Active</div>
+        <h3>Rapport annuel &amp; supports de communication</h3>
+        <div class="loc">FIRCA — Fonds Interprofessionnel pour la Recherche et le Conseil Agricoles</div>
+        <button class="p-thumb" type="button" data-open="in-firca"><img src="assets/g/t/in-firca.jpg" alt="Rapport annuel FIRCA" loading="lazy" width="640" height="400"><span>Voir les supports</span></button>
       </div>
       <div class="project-cols">
-        <div><h4>Contexte &amp; rôle</h4><p>Conception de deux campagnes de plaidoyer pour la santé et les droits des femmes en Côte d'Ivoire.</p></div>
+        <div><h4>Contexte &amp; rôle</h4><p>Mise en page du rapport annuel et conception des supports d'identification du personnel et des partenaires.</p></div>
         <div><h4>Réalisations</h4><ul>
-          <li>Campagne « #ParceQueTuComptes » sur les droits sexuels et reproductifs</li>
-          <li>Identité événementielle du Dîner Gala « Dignité Menstruelle » (kakémono, sac, badges, certificats)</li>
+          <li>Rapport annuel 2024 complet</li>
+          <li>Carte de visite de la Direction Exécutive</li>
+          <li>~140 badges pour le personnel et les partenaires</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="project reveal">
+      <div class="project-meta">
+        <h3>Stands, rebranding &amp; supports institutionnels</h3>
+        <div class="loc">GIZ · Greeno by EDF · Scoopanab · Salon Africain du Football</div>
+        <button class="p-thumb" type="button" data-open="de-greeno-stand"><img src="assets/g/t/de-greeno-stand.jpg" alt="Stand Greeno by EDF" loading="lazy" width="640" height="400"><span>Voir les réalisations</span></button>
+      </div>
+      <div class="project-cols">
+        <div><h4>Contexte &amp; rôle</h4><p>Conception de supports sur mesure pour des organisations de secteurs variés : coopérative agricole, énergie solaire, coopération internationale, événementiel sportif.</p></div>
+        <div><h4>Réalisations</h4><ul>
+          <li>GIZ (projet ProREI) : bloc-notes, stylo, banderole, chemise à rabats</li>
+          <li>Greeno by EDF : stand 4m×3, plaquette A5, flyers</li>
+          <li>Scoopanab : rebranding, plaquette, packaging, visuels sociaux</li>
+          <li>Salon Africain du Football 2024 : couverture et mise en page du bilan</li>
         </ul></div>
       </div>
     </div>
@@ -596,118 +809,155 @@
 
 <section id="competences" style="background:var(--paper); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Savoir-faire</div>
       <h2>Compétences</h2>
     </div>
     <div class="skills-grid">
-      <div class="skill-cat">
-        <h3>Communication &amp; stratégie</h3>
+      <div class="skill-cat reveal">
+        <h3>Stratégie &amp; relations</h3>
         <ul>
-          <li>Relations presse &amp; communiqués</li>
-          <li>Communication numérique</li>
-          <li>Stratégie de contenu</li>
-          <li>Relation client</li>
+          <li>Stratégie de communication 360°</li>
+          <li>Relations médias</li>
+          <li>Visibilité des bailleurs</li>
+          <li>Campagnes de plaidoyer</li>
         </ul>
       </div>
-      <div class="skill-cat">
-        <h3>Réseaux sociaux</h3>
+      <div class="skill-cat reveal" style="--d:.08s">
+        <h3>Digital &amp; contenus</h3>
         <ul>
-          <li>Gestion de plateformes (Facebook, Instagram, LinkedIn)</li>
-          <li>Planification éditoriale</li>
-          <li>Veille technologique</li>
-          <li>Engagement communautaire</li>
+          <li>Communication digitale et réseaux sociaux</li>
+          <li>Création de contenus : visuels, vidéos, Reels</li>
+          <li>Newsletters et rédaction web</li>
+          <li>Formation et renforcement des capacités</li>
         </ul>
       </div>
-      <div class="skill-cat">
+      <div class="skill-cat reveal" style="--d:.16s">
         <h3>Création</h3>
         <ul>
-          <li>Photographie corporate</li>
-          <li>Vidéo &amp; montage</li>
-          <li>Direction artistique &amp; branding</li>
-          <li>Maîtrise rédactionnelle</li>
+          <li>Design graphique et identité visuelle</li>
+          <li>Photo, vidéo et montage</li>
+          <li>Motion design</li>
+          <li>Mise en page éditoriale</li>
         </ul>
       </div>
-      <div class="skill-cat">
-        <h3>Outils &amp; langues</h3>
+      <div class="skill-cat reveal" style="--d:.24s">
+        <h3>Savoir-être &amp; langues</h3>
         <ul>
-          <li>Photoshop, Illustrator, Canva</li>
-          <li>InDesign, Lightroom, Figma</li>
+          <li>Créativité et sens esthétique</li>
+          <li>Rigueur et respect des délais</li>
+          <li>Gestion de plusieurs projets, travail sous pression</li>
           <li>Français — langue maternelle</li>
-          <li>Anglais — lu et parlé</li>
+          <li>Anglais — B1+ (B2 en cours) ; rédige la version anglaise de la newsletter WAVE</li>
         </ul>
       </div>
+    </div>
+    <div class="tools-title reveal">Outils</div>
+    <div class="tools-row reveal">
+      <span class="tool-chip">Photoshop</span><span class="tool-chip">Illustrator</span><span class="tool-chip">InDesign</span><span class="tool-chip">Lightroom</span>
+      <span class="tool-chip">Premiere Pro</span><span class="tool-chip">After Effects</span><span class="tool-chip">Final Cut</span><span class="tool-chip">CapCut</span>
+      <span class="tool-chip">Canva Pro</span><span class="tool-chip">Figma</span><span class="tool-chip">Meta Business Suite</span><span class="tool-chip">Hootsuite</span>
+      <span class="tool-chip">Google Workspace</span><span class="tool-chip soft">Google Analytics (notions)</span><span class="tool-chip soft">WordPress (notions)</span>
     </div>
   </div>
 </section>
 
-<section id="portfolio">
+<section id="portfolio" class="gallery-section">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Réalisations visuelles</div>
       <h2>Portfolio visuel</h2>
-      <p>Un aperçu des univers couverts. Chaque catégorie peut être développée avec une sélection de 15 à 25 pièces représentatives.</p>
+      <p>Cinq univers, une même exigence : un message clair, un visuel soigné, un impact mesurable. Choisissez une rubrique pour parcourir le travail réalisé — reportages de terrain, tournages, identités visuelles, campagnes digitales et supports institutionnels — puis cliquez sur une pièce pour l'agrandir.</p>
     </div>
-    <div class="gallery-tabs">
-      <span class="tag">📸 Photographie</span>
-      <span class="tag">🎥 Vidéo</span>
-      <span class="tag">🎨 Design</span>
-      <span class="tag">📱 Social Media</span>
-      <span class="tag">🌍 Communication institutionnelle</span>
+
+    <div class="cat-cards reveal" id="catCards" role="group" aria-label="Rubriques du portfolio"></div>
+
+    <div class="cat-panel" id="catPanel" role="region" aria-labelledby="panelTitle">
+      <div class="panel-head">
+        <h3 id="panelTitle"></h3>
+        <p id="panelDesc"></p>
+      </div>
+      <div class="masonry" id="galleryGrid"></div>
     </div>
-    <div class="gallery-grid" id="galleryGrid"></div>
-    <p class="g-note">Sélection issue de vos reportages terrain, conventions régionales et ateliers de formation.</p>
+    <noscript><p class="noscript-note">Activez JavaScript pour parcourir la galerie.</p></noscript>
+    <p class="g-note">Visuels issus de projets, missions et événements menés avec les organisations citées ; marques, logos et droits restent la propriété de leurs détenteurs respectifs.</p>
   </div>
 </section>
 
 <section id="certifications" style="background:var(--paper); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Formation</div>
-      <h2>Éducation, certifications &amp; formations</h2>
+      <h2>Distinctions, éducation &amp; certifications</h2>
     </div>
-    <div class="cert-grid" style="margin-bottom:2.2rem;">
-      <div class="cert"><h4>Licence Multimédia &amp; Arts Numériques</h4><div class="org">Université Virtuelle de Côte d'Ivoire — 2019 – 2024</div></div>
-      <div class="cert"><h4>Baccalauréat Série D</h4><div class="org">Lycée Municipal Simone Ehivet Gbagbo — 2006 – 2010</div></div>
+
+    <div class="dist-grid">
+      <figure class="dist-card reveal">
+        <img src="assets/g/so-blogueur.jpg" alt="Visuel officiel : Sea Pacôme, blogueur de l'année" loading="lazy" width="414" height="414">
+        <figcaption>
+          <div class="tagline">Distinction · 2023</div>
+          <h4>Blogueur de l'année 2023</h4>
+          <p>Lauréat du prix de la presse numérique ivoirienne — Awards de la Presse Numérique de Côte d'Ivoire, 2<sup>e</sup> édition.</p>
+        </figcaption>
+      </figure>
+      <figure class="dist-card reveal" style="--d:.1s">
+        <img src="assets/g/so-charte.jpg" alt="Charte d'éthique des utilisateurs des réseaux sociaux" loading="lazy" width="1080" height="828">
+        <figcaption>
+          <div class="tagline">Publication · 2020</div>
+          <h4>Charte d'éthique des réseaux sociaux</h4>
+          <p>Co-auteur de la Charte d'éthique des utilisateurs des réseaux sociaux en Côte d'Ivoire — Centre ESD &amp; Fondation Friedrich Naumann.</p>
+        </figcaption>
+      </figure>
     </div>
+
+    <h3 class="sub-title reveal">Éducation</h3>
+    <div class="cert-grid" style="margin-bottom:2.6rem;">
+      <div class="cert edu reveal"><h4>Licence Multimédia &amp; Arts numériques — appréciation Bien</h4><div class="org">Université Virtuelle de Côte d'Ivoire (UVCI) · 2019 – 2024</div><div class="org">Mention Informatique et sciences du numérique · 180 crédits</div></div>
+      <div class="cert edu reveal" style="--d:.08s"><h4>Baccalauréat série D</h4><div class="org">Lycée Municipal Simone Ehivet Gbagbo · 2010</div></div>
+    </div>
+
+    <h3 class="sub-title reveal">Certifications &amp; formations</h3>
     <div class="cert-grid">
-      <div class="cert"><h4>Gestionnaire de plateformes sociales</h4><div class="org">Fondation Konrad Adenauer</div></div>
-      <div class="cert"><h4>Spécialiste de lutte contre la désinformation en ligne</h4><div class="org">Institut National Démocratique (NDI)</div></div>
-      <div class="cert"><h4>Stratégie de communication numérique</h4><div class="org">Université Virtuelle de Côte d'Ivoire / MEN-CI</div></div>
-      <div class="cert"><h4>Gestion en ligne des contenus de justice pénale internationale</h4><div class="org">Centre ESD</div></div>
-      <div class="cert"><h4>Leadership, Éducation Numérique &amp; Économie Circulaire</h4><div class="org">Change Champions School</div></div>
-      <div class="cert"><h4>Entrepreneuriat et Leadership</h4><div class="org">AFRIKAP</div></div>
-      <div class="cert"><h4>Communication non-violente</h4><div class="org">Centre ESD &amp; Fondation Rosa Maria</div></div>
-      <div class="cert"><h4>Écriture web journalistique</h4><div class="org">IGY School — Israël Guebo</div></div>
-      <div class="cert"><h4>Communication efficace pour des résultats positifs</h4><div class="org">Réseau YALI — 2018</div></div>
+      <div class="cert reveal"><h4>Certificat de compétences en infographie, niveau 1</h4><div class="org">Université Virtuelle de Côte d'Ivoire · 2024</div></div>
+      <div class="cert reveal" style="--d:.05s"><h4>Montage vidéo avec Premiere Pro</h4><div class="org">Udemy · 2024</div></div>
+      <div class="cert reveal" style="--d:.1s"><h4>Gestionnaire de plateformes sociales</h4><div class="org">Fondation Konrad Adenauer</div></div>
+      <div class="cert reveal"><h4>Spécialiste de la lutte contre la désinformation en ligne</h4><div class="org">Institut National Démocratique (NDI)</div></div>
+      <div class="cert reveal" style="--d:.05s"><h4>Professionnel en stratégie de communication numérique</h4><div class="org">Université Virtuelle de Côte d'Ivoire · MEN-CI</div></div>
+      <div class="cert reveal" style="--d:.1s"><h4>Gestion de contenus liés à la justice pénale internationale</h4><div class="org">Centre ESD</div></div>
+      <div class="cert reveal"><h4>Leadership, éducation numérique et économie circulaire</h4><div class="org">Change Champions School</div></div>
+      <div class="cert reveal" style="--d:.05s"><h4>Entrepreneuriat et leadership</h4><div class="org">AFRIKAP</div></div>
+      <div class="cert reveal" style="--d:.1s"><h4>Communication non violente</h4><div class="org">Centre ESD · Fondation Rosa Maria</div></div>
+      <div class="cert reveal"><h4>Jeunes champions pour la paix et le développement durable</h4><div class="org">ONG Planète Paix</div></div>
+      <div class="cert reveal" style="--d:.05s"><h4>Écriture web journalistique</h4><div class="org">IGY School · Israël Guebo</div></div>
+      <div class="cert reveal" style="--d:.1s"><h4>MOOC Communication efficace pour ONG et organisations</h4><div class="org">Réseau YALI · 2018</div></div>
     </div>
   </div>
 </section>
 
 <section class="cv-band" id="cv">
   <div class="wrap">
-    <div>
+    <div class="reveal">
       <h2>Mon parcours en un document</h2>
-      <p>Le détail complet de mon expérience, disponible en français et en anglais.</p>
+      <p>Expériences, résultats, certifications et réalisations clés — le détail complet en PDF.</p>
     </div>
-    <div class="cv-actions">
-      <a href="#contact" class="btn btn-primary">Télécharger — FR</a>
-      <a href="#contact" class="btn btn-ghost">Télécharger — EN</a>
+    <div class="cv-actions reveal" style="--d:.1s">
+      <a href="assets/CV-Sea-Pacome-Klahon-2026.pdf" class="btn btn-primary" download>Télécharger le CV (PDF)</a>
+      <a href="#contact" class="btn btn-ghost">Me contacter</a>
     </div>
   </div>
 </section>
 
 <section id="contact">
   <div class="wrap contact-grid">
-    <div>
+    <div class="reveal">
       <div class="eyebrow">Contact</div>
       <h2 style="font-size:2rem;">Vous avez un projet, une opportunité ou souhaitez échanger&nbsp;?</h2>
-      <p style="margin-top:1.1rem; color:var(--ink-soft);">Je réponds volontiers aux sollicitations autour de la communication stratégique, institutionnelle ou scientifique.</p>
+      <p style="margin-top:1.1rem; color:var(--ink-soft);">Je réponds volontiers aux sollicitations autour de la communication stratégique, institutionnelle ou scientifique. Basé à Abidjan, ouvert à la mobilité et au télétravail.</p>
     </div>
-    <ul class="contact-list">
+    <ul class="contact-list reveal" style="--d:.1s">
       <li><span class="k">Email</span><a href="mailto:klahon225@gmail.com">klahon225@gmail.com</a></li>
       <li><span class="k">Téléphone</span><a href="tel:+2250759178768">+225 07 59 17 87 68</a></li>
-      <li><span class="k">Localisation</span><span>Cocody, Abidjan</span></li>
+      <li><span class="k">Localisation</span><span>Abidjan · mobilité et télétravail</span></li>
       <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/sea-pacome-klahon-483b236b" target="_blank" rel="noopener">sea-pacome-klahon</a></li>
       <li><span class="k">Blog</span><a href="https://pacomesea.mondoblog.org" target="_blank" rel="noopener">pacomesea.mondoblog.org</a></li>
     </ul>
@@ -717,52 +967,703 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Pacôme Sea</span>
-    <span>Communication stratégique · Multimédia · Impact</span>
+    <span>Chargé de communication · Digital &amp; Multimédia</span>
   </div>
 </footer>
 
+<!-- Visionneuse -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visionneuse du portfolio" hidden>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Pièce précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <figure class="lb-fig">
+    <div class="lb-media" id="lbMedia"></div>
+    <figcaption class="lb-cap"><div><span class="t" id="lbTitle"></span><span class="s" id="lbSub"></span></div><span class="c" id="lbCount"></span></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Pièce suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
 <script>
-  // Mobile nav toggle
+  /* ---------- Menu mobile ---------- */
   const navToggle = document.getElementById('navToggle');
   const navMenu = document.getElementById('navMenu');
-  navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
-  navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+  navToggle.addEventListener('click', () => {
+    const open = navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navMenu.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); }));
 
-  // Active nav link on scroll
+  /* ---------- Lien actif + barre de progression ---------- */
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('nav a');
-  const setActive = () => {
+  const progress = document.getElementById('progress');
+  const onScroll = () => {
     let current = '';
     sections.forEach(sec => {
-      const rect = sec.getBoundingClientRect();
-      if (rect.top <= 120 && rect.bottom >= 120) current = sec.id;
+      const r = sec.getBoundingClientRect();
+      if (r.top <= 120 && r.bottom >= 120) current = sec.id;
     });
     navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
   };
-  document.addEventListener('scroll', setActive, { passive: true });
-  setActive();
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  // Gallery — réalisations terrain
-  const photos = [
-    { src: 'assets/wave-24.jpg', label: 'WAVE Research — convening régional', big: true },
-    { src: 'assets/cover-1.jpg', label: 'Production photo institutionnelle' },
-    { src: 'assets/bdjj-11.jpg', label: 'Journée mondiale de la jeunesse' },
-    { src: 'assets/byes-equans-3.jpg', label: 'Événement corporate — BYES' },
-    { src: 'assets/moov-cyberlab-364.jpg', label: 'Formation digitale — Korhogo' },
-    { src: 'assets/img-5303.jpg', label: 'Reportage terrain' },
-    { src: 'assets/bdjj-110.jpg', label: 'Animation d’atelier' },
-    { src: 'assets/byes-equans-5.jpg', label: 'Couverture événementielle' },
-    { src: 'assets/moov-cyberlab-366.jpg', label: 'Renforcement des capacités' },
-    { src: 'assets/bar-4896.jpg', label: 'Communication de terrain' },
-    { src: 'assets/img-3235.jpg', label: 'Portrait &amp; corporate' },
-    { src: 'assets/img-0972.jpg', label: 'Production visuelle' },
+  /* ---------- Apparition au scroll ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('in'));
+  }
+
+  /* ---------- Compteurs ---------- */
+  const fmt = (v, dec) => v.toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const counters = document.querySelectorAll('[data-to]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const runCounter = (el) => {
+    const to = parseFloat(el.dataset.to), dec = parseInt(el.dataset.dec || '0', 10), pre = el.dataset.prefix || '';
+    if (reduce) { el.textContent = pre + fmt(to, dec); return; }
+    const t0 = performance.now(), dur = 1400;
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + fmt(to * eased, dec);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if ('IntersectionObserver' in window) {
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { runCounter(e.target); cio.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    counters.forEach(el => cio.observe(el));
+  }
+
+  /* ---------- Portfolio visuel : données ---------- */
+  const ICONS = {
+    camera: '<path d="M3 8h3.2l1.6-2.5h8.4L17.8 8H21v11H3z"/><circle cx="12" cy="13" r="3.6"/>',
+    video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/>',
+    design: '<path d="M12 3a9 9 0 100 18c1.6 0 2.1-1 1.6-2.1-.5-1.1 0-2.1 1.5-2.1H17a4 4 0 004-4c0-5.4-4-9.8-9-9.8z"/><circle cx="7.6" cy="11" r="1"/><circle cx="11" cy="7.4" r="1"/><circle cx="15.6" cy="8.6" r="1"/>',
+    social: '<rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.5h3"/>',
+    insti: '<path d="M3 9.5L12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20.5h18"/>'
+  };
+  const CATS = [
+    { id:'photo',  n:'01', title:'Photographie', kicker:'Reportage & terrain', icon:'camera', cover:'ph-panel-numerique', pos:'50% 30%',
+      desc:'Reportages de terrain, conférences, cérémonies et ateliers : des images qui documentent l\'action et donnent un visage aux programmes.' },
+    { id:'video',  n:'02', title:'Vidéo', kicker:'Tournage & captation', icon:'video', cover:'vi-tripod', pos:'50% 40%',
+      desc:'Extraits de captations en lecture, puis les coulisses de tournage : plantations, interviews et événements, du plan de tournage au montage.' },
+    { id:'design', n:'03', title:'Design', kicker:'Identités & supports', icon:'design', cover:'de-distrimat-logo', pos:'8% 40%',
+      desc:'Identités visuelles, chartes graphiques, packaging, stands et habillages de points de vente, pour des marques, des coopératives et des institutions.' },
+    { id:'social', n:'04', title:'Social Media', kicker:'Campagnes & visuels', icon:'social', cover:'so-blogueur', pos:'50% 50%',
+      desc:'Campagnes de plaidoyer, visuels d\'événements et contenus pour les réseaux : #ParceQueTuComptes, Tech Day BIA, charte d\'éthique en ligne.' },
+    { id:'insti',  n:'05', title:'Communication institutionnelle', kicker:'Rapports, newsletters, événements', icon:'insti', cover:'in-accf-cover', pos:'50% 50%',
+      desc:'Rapports annuels, newsletters, supports bailleurs et couverture d\'événements officiels : une communication rigoureuse, lisible et conforme aux règles de visibilité.' }
   ];
-  const grid = document.getElementById('galleryGrid');
-  photos.forEach(p => {
-    const tile = document.createElement('div');
-    tile.className = 'g-tile' + (p.big ? ' big' : '');
-    tile.innerHTML = `<img src="${p.src}" alt="${p.label}" loading="lazy"><span>${p.label}</span>`;
-    grid.appendChild(tile);
+  /* id, catégorie, titre, sous-titre, largeur/hauteur de la vignette ; type = img | video */
+  const ITEMS = [
+ {
+  "id": "ph-wave-manioc",
+  "cat": "photo",
+  "title": "Journée des agro-entrepreneurs de la filière manioc",
+  "sub": "WAVE Research",
+  "w": 640,
+  "h": 426
+ },
+ {
+  "id": "ph-wave-convening",
+  "cat": "photo",
+  "title": "Regional Convening — santé des plantes",
+  "sub": "WAVE Research",
+  "w": 640,
+  "h": 427
+ },
+ {
+  "id": "ph-ceremonie",
+  "cat": "photo",
+  "title": "Cérémonie officielle — allocution",
+  "sub": "Couverture photo",
+  "w": 640,
+  "h": 427
+ },
+ {
+  "id": "ph-ruban",
+  "cat": "photo",
+  "title": "Inauguration — coupure du ruban",
+  "sub": "Couverture photo",
+  "w": 640,
+  "h": 427
+ },
+ {
+  "id": "ph-canex",
+  "cat": "photo",
+  "title": "CANEX — Creative Africa Nexus",
+  "sub": "Plateau & interviews",
+  "w": 640,
+  "h": 480
+ },
+ {
+  "id": "ph-panel-numerique",
+  "cat": "photo",
+  "title": "Panel « Pour un numérique inclusif et solidaire »",
+  "sub": "UNBCI × Simplon",
+  "w": 427,
+  "h": 640
+ },
+ {
+  "id": "ph-unbci",
+  "cat": "photo",
+  "title": "UNBCI — la communauté des blogueurs",
+  "sub": "Vie associative",
+  "w": 640,
+  "h": 427
+ },
+ {
+  "id": "ph-jca",
+  "cat": "photo",
+  "title": "Journées Culturelles Arabes",
+  "sub": "Abidjan · février 2023",
+  "w": 640,
+  "h": 638
+ },
+ {
+  "id": "ph-ciel",
+  "cat": "photo",
+  "title": "Camp CIEL — entrepreneuriat & leadership",
+  "sub": "Bingerville · octobre 2017",
+  "w": 640,
+  "h": 430
+ },
+ {
+  "id": "ph-emi",
+  "cat": "photo",
+  "title": "Meet'up Youth EMI — éducation aux médias",
+  "sub": "Cocody · octobre 2019",
+  "w": 640,
+  "h": 640
+ },
+ {
+  "id": "ph-labo",
+  "cat": "photo",
+  "title": "Immersion en laboratoire de recherche",
+  "sub": "Reportage",
+  "w": 480,
+  "h": 640
+ },
+ {
+  "id": "ph-equipe-terrain",
+  "cat": "photo",
+  "title": "Équipe sur le terrain — champs de manioc",
+  "sub": "Mission terrain",
+  "w": 640,
+  "h": 480
+ },
+ {
+  "id": "ph-reportage",
+  "cat": "photo",
+  "title": "Couverture photo en événement",
+  "sub": "Sur le vif",
+  "w": 640,
+  "h": 480
+ },
+ {
+  "id": "ph-caravane",
+  "cat": "photo",
+  "title": "Caravane Jeunesse Numérique",
+  "sub": "Animation",
+  "w": 640,
+  "h": 427
+ },
+ {
+  "id": "ph-certificat-wave",
+  "cat": "photo",
+  "title": "Remise de certificat",
+  "sub": "WAVE",
+  "w": 640,
+  "h": 426
+ },
+ {
+  "id": "ph-atelier",
+  "cat": "photo",
+  "title": "Atelier de renforcement des capacités",
+  "sub": "Animation",
+  "w": 640,
+  "h": 640
+ },
+ {
+  "id": "vi-clip-terrain",
+  "cat": "video",
+  "type": "video",
+  "video": "assets/video/terrain-manioc.mp4",
+  "thumb": "assets/video/terrain-manioc.jpg",
+  "title": "Reportage de terrain — filière manioc",
+  "sub": "Extrait vidéo · 43 s",
+  "w": 540,
+  "h": 960
+ },
+ {
+  "id": "vi-clip-convening",
+  "cat": "video",
+  "type": "video",
+  "video": "assets/video/convening.mp4",
+  "thumb": "assets/video/convening.jpg",
+  "title": "Conférence & ateliers — captation",
+  "sub": "Extrait vidéo · 16 s",
+  "w": 960,
+  "h": 540
+ },
+ {
+  "id": "vi-tripod",
+  "cat": "video",
+  "title": "Tournage en plantation — mise en place",
+  "sub": "Coulisses",
+  "w": 480,
+  "h": 640
+ },
+ {
+  "id": "vi-producteurs",
+  "cat": "video",
+  "title": "Tournage auprès des producteurs",
+  "sub": "Coulisses",
+  "w": 480,
+  "h": 640
+ },
+ {
+  "id": "vi-interview",
+  "cat": "video",
+  "title": "Interview filmée — témoignage",
+  "sub": "Coulisses",
+  "w": 480,
+  "h": 640
+ },
+ {
+  "id": "vi-salon",
+  "cat": "video",
+  "title": "Captation en salon",
+  "sub": "Coulisses",
+  "w": 360,
+  "h": 640
+ },
+ {
+  "id": "vi-terrain",
+  "cat": "video",
+  "title": "Prises de vue au ras du sol",
+  "sub": "Coulisses",
+  "w": 480,
+  "h": 640
+ },
+ {
+  "id": "de-bia-agence",
+  "cat": "design",
+  "title": "Branding façade & intérieur — agence BIA San-Pédro",
+  "sub": "BIA Côte d'Ivoire",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "de-greeno-stand",
+  "cat": "design",
+  "title": "Stand 4m×3 & supports de communication",
+  "sub": "Greeno by EDF",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "de-greeno-flyers",
+  "cat": "design",
+  "title": "Plaquette, flyers & promotions",
+  "sub": "Greeno by EDF",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "de-distrimat-logo",
+  "cat": "design",
+  "title": "Refonte d'identité visuelle — logotype",
+  "sub": "Distrimat Inter",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "de-distrimat-papeterie",
+  "cat": "design",
+  "title": "Charte graphique, papeterie & textile",
+  "sub": "Distrimat Inter",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "de-scoopanab-1",
+  "cat": "design",
+  "title": "Rebranding & supports de communication",
+  "sub": "Scoopanab Coop CA",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "de-scoopanab-2",
+  "cat": "design",
+  "title": "Logo, plaquette, packaging & réseaux",
+  "sub": "Scoopanab Coop CA",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "de-kila-1",
+  "cat": "design",
+  "title": "Création de marque — Kila",
+  "sub": "Chips de banane",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "de-kila-2",
+  "cat": "design",
+  "title": "Charte, packaging, présentoir & habillage véhicule",
+  "sub": "Kila",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "de-sdm-1",
+  "cat": "design",
+  "title": "Identité événementielle — Dignité Menstruelle",
+  "sub": "Jeunesse Féminine Active",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "de-sdm-2",
+  "cat": "design",
+  "title": "Dîner Gala — kakémono, sac, certificat",
+  "sub": "Jeunesse Féminine Active",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "de-brochures",
+  "cat": "design",
+  "title": "Brochures & cartes cadeaux solidaires",
+  "sub": "Supports imprimés",
+  "w": 640,
+  "h": 427
+ },
+ {
+  "id": "so-bia-visuels",
+  "cat": "social",
+  "title": "Visuels réseaux sociaux — gamme FOTON & MAN",
+  "sub": "BIA Côte d'Ivoire",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "so-bia-techday",
+  "cat": "social",
+  "title": "Tech Day 2025 — visuels web & réseaux",
+  "sub": "BIA Côte d'Ivoire",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "so-pqtc-1",
+  "cat": "social",
+  "title": "Campagne « Parce que tu comptes »",
+  "sub": "Consortium d'organisations féminines",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "so-pqtc-2",
+  "cat": "social",
+  "title": "Campagne d'information — article 427 du code pénal",
+  "sub": "#ParceQueTuComptes",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "so-pqtc-goodies",
+  "cat": "social",
+  "title": "#ParceQueTuComptes — lancement & goodies",
+  "sub": "Jeunesse Féminine Active",
+  "w": 640,
+  "h": 426
+ },
+ {
+  "id": "so-charte",
+  "cat": "social",
+  "title": "Charte d'éthique des utilisateurs des réseaux sociaux",
+  "sub": "Centre ESD",
+  "w": 640,
+  "h": 491
+ },
+ {
+  "id": "so-blogueur",
+  "cat": "social",
+  "title": "Blogueur de l'année 2023",
+  "sub": "Awards de la Presse Numérique de Côte d'Ivoire",
+  "w": 414,
+  "h": 414
+ },
+ {
+  "id": "so-blogueurs-prix",
+  "cat": "social",
+  "title": "Remise de distinctions — Jeunes Blogueurs",
+  "sub": "Communauté des blogueurs",
+  "w": 414,
+  "h": 414
+ },
+ {
+  "id": "in-newsletter-1",
+  "cat": "insti",
+  "title": "Newsletter bilingue FR/EN — WAVE Research",
+  "sub": "10 pages · 2 000 destinataires",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "in-newsletter-2",
+  "cat": "insti",
+  "title": "Newsletter — articles scientifiques vulgarisés",
+  "sub": "WAVE Research",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "in-accf-rapports",
+  "cat": "insti",
+  "title": "Rapports annuels & newsletters",
+  "sub": "Africa Climate Change Fund · BAD",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "in-accf-cover",
+  "cat": "insti",
+  "title": "ACCF — Annual Report 2023 (66 pages)",
+  "sub": "Africa Climate Change Fund",
+  "w": 640,
+  "h": 640
+ },
+ {
+  "id": "in-firca",
+  "cat": "insti",
+  "title": "Rapport annuel 2024, carte de visite & badges",
+  "sub": "FIRCA",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "in-saf",
+  "cat": "insti",
+  "title": "Bilan du Salon Africain du Football 2024",
+  "sub": "Couverture & mise en page",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "in-giz",
+  "cat": "insti",
+  "title": "Supports de communication — projet ProREI",
+  "sub": "GIZ",
+  "w": 640,
+  "h": 400
+ },
+ {
+  "id": "in-amcham",
+  "cat": "insti",
+  "title": "AmCham Côte d'Ivoire × Cargill",
+  "sub": "Événement partenaires",
+  "w": 640,
+  "h": 427
+ },
+ {
+  "id": "in-openfinance",
+  "cat": "insti",
+  "title": "Open Finance Conference — panel",
+  "sub": "Fintech · Côte d'Ivoire",
+  "w": 414,
+  "h": 414
+ },
+ {
+  "id": "in-openfinance-2",
+  "cat": "insti",
+  "title": "Open Finance Conference — invités",
+  "sub": "Fintech · Côte d'Ivoire",
+  "w": 640,
+  "h": 480
+ },
+ {
+  "id": "in-aip",
+  "cat": "insti",
+  "title": "Les Grands RDV de l'AIP",
+  "sub": "Agence Ivoirienne de Presse",
+  "w": 640,
+  "h": 427
+ },
+ {
+  "id": "in-byes-1",
+  "cat": "insti",
+  "title": "BYES × EQUANS — événement partenaires",
+  "sub": "Couverture photo",
+  "w": 640,
+  "h": 427
+ },
+ {
+  "id": "in-byes-2",
+  "cat": "insti",
+  "title": "BYES × EQUANS — remise des supports",
+  "sub": "Couverture photo",
+  "w": 640,
+  "h": 427
+ },
+ {
+  "id": "in-gavi",
+  "cat": "insti",
+  "title": "Sensibilisation Gavi · UNICEF",
+  "sub": "Équipe de terrain",
+  "w": 640,
+  "h": 427
+ },
+ {
+  "id": "in-unicef-babylab",
+  "cat": "insti",
+  "title": "Employabilité & inclusion sociale par le numérique",
+  "sub": "BABYLAB · UNICEF",
+  "w": 640,
+  "h": 478
+ },
+ {
+  "id": "in-naumann",
+  "cat": "insti",
+  "title": "Fondation Friedrich Naumann — rencontre",
+  "sub": "Centre ESD",
+  "w": 640,
+  "h": 480
+ }
+];
+  const byId = Object.fromEntries(ITEMS.map(it => [it.id, it]));
+  const inCat = (c) => ITEMS.filter(it => it.cat === c);
+  const srcOf = (it) => it.type === 'video' ? it.video : 'assets/g/' + it.id + '.jpg';
+  const thumbOf = (it) => it.thumb || ('assets/g/t/' + it.id + '.jpg');
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  const cardsEl = document.getElementById('catCards');
+  const gridEl = document.getElementById('galleryGrid');
+  const titleEl = document.getElementById('panelTitle');
+  const descEl = document.getElementById('panelDesc');
+  let currentCat = 'photo';
+
+  const plural = (n) => n + (n > 1 ? ' pièces' : ' pièce');
+  CATS.forEach(c => {
+    const cover = byId[c.cover];
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cat-card'; b.dataset.cat = c.id;
+    b.setAttribute('aria-pressed', c.id === currentCat ? 'true' : 'false');
+    b.innerHTML =
+      '<img src="' + thumbOf(cover) + '" alt="" loading="lazy" style="object-position:' + c.pos + '">' +
+      '<span class="cat-top"><span class="cat-num">' + c.n + '</span><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[c.icon] + '</svg></span></span>' +
+      '<span class="cat-body"><strong>' + esc(c.title) + '</strong><small>' + esc(c.kicker) + '</small><small class="cnt">' + plural(inCat(c.id).length) + '</small><span class="go">Parcourir →</span></span>';
+    b.addEventListener('click', () => selectCat(c.id, true));
+    cardsEl.appendChild(b);
+  });
+
+  function renderPanel(catId) {
+    const c = CATS.find(x => x.id === catId);
+    const list = inCat(catId);
+    titleEl.innerHTML = '<small>' + c.n + ' · ' + plural(list.length) + '</small>' + esc(c.title);
+    descEl.textContent = c.desc;
+    gridEl.innerHTML = '';
+    list.forEach((it, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'm-item'; b.style.setProperty('--i', Math.min(i, 14));
+      b.setAttribute('aria-label', 'Agrandir : ' + it.title);
+      b.innerHTML =
+        '<img src="' + thumbOf(it) + '" alt="' + esc(it.title + ' — ' + it.sub) + '" width="' + it.w + '" height="' + it.h + '" loading="lazy" decoding="async">' +
+        (it.type === 'video' ? '<span class="m-badge">Vidéo</span><span class="m-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>' : '') +
+        '<span class="m-cap"><b>' + esc(it.title) + '</b><i>' + esc(it.sub) + '</i></span>';
+      b.addEventListener('click', () => openLb(list, i, b));
+      gridEl.appendChild(b);
+    });
+  }
+  function selectCat(id, userClick) {
+    currentCat = id;
+    cardsEl.querySelectorAll('.cat-card').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === id ? 'true' : 'false'));
+    renderPanel(id);
+    if (userClick && window.matchMedia('(max-width: 900px)').matches) {
+      document.getElementById('catPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  renderPanel(currentCat);
+
+  /* ---------- Visionneuse ---------- */
+  const lb = document.getElementById('lb');
+  const lbMedia = document.getElementById('lbMedia');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbSub = document.getElementById('lbSub');
+  const lbCount = document.getElementById('lbCount');
+  const lbClose = document.getElementById('lbClose');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+  let lbList = [], lbIndex = 0, lbOpener = null;
+
+  function showLb() {
+    const it = lbList[lbIndex];
+    lbMedia.innerHTML = '';
+    if (it.type === 'video') {
+      const v = document.createElement('video');
+      v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = 'metadata';
+      v.poster = it.thumb; v.src = it.video;
+      v.setAttribute('aria-label', it.title);
+      lbMedia.appendChild(v);
+    } else {
+      const im = document.createElement('img');
+      im.src = srcOf(it); im.alt = it.title + ' — ' + it.sub;
+      lbMedia.appendChild(im);
+    }
+    lbTitle.textContent = it.title; lbSub.textContent = it.sub;
+    lbCount.textContent = (lbIndex + 1) + ' / ' + lbList.length;
+    [1, -1].forEach(d => { const n = lbList[(lbIndex + d + lbList.length) % lbList.length]; if (n.type !== 'video') { const pre = new Image(); pre.src = srcOf(n); } });
+  }
+  function openLb(list, index, opener) {
+    lbList = list; lbIndex = index; lbOpener = opener || document.activeElement;
+    showLb(); lb.hidden = false; document.body.classList.add('lb-open'); lbClose.focus();
+  }
+  function closeLb() {
+    const v = lbMedia.querySelector('video'); if (v) v.pause();
+    lbMedia.innerHTML = ''; lb.hidden = true; document.body.classList.remove('lb-open');
+    if (lbOpener && lbOpener.focus) lbOpener.focus();
+  }
+  const step = (d) => { lbIndex = (lbIndex + d + lbList.length) % lbList.length; showLb(); };
+  lbClose.addEventListener('click', closeLb);
+  lbPrev.addEventListener('click', () => step(-1));
+  lbNext.addEventListener('click', () => step(1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'Tab') {
+      const f = [lbClose, lbPrev, lbNext]; const i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  let tx = null;
+  lb.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 55) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  /* Miniatures des études de cas -> visionneuse */
+  document.querySelectorAll('[data-open]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const it = byId[btn.dataset.open]; if (!it) return;
+      const list = inCat(it.cat);
+      openLb(list, list.indexOf(it), btn);
+    });
   });
 </script>
 
